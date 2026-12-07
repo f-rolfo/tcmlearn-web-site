@@ -8,12 +8,12 @@ pages (Privacy, Terms, Credits) in both languages.
   default) and forwards to `/es/` or `/en/`.
 - Legal pages: `/privacidad`, `/terminos`, `/creditos` and `/en/privacy`, `/en/terms`,
   `/en/credits`.
-- Hosting (Netlify), CI, sitemap, `robots.txt` and the 404 page arrive with the hosting feature
-  (`docs/handoff/hosting-spec-netlify.md`).
+- Also built: `/robots.txt`, `/sitemap.xml` (content pages with language alternates) and a
+  bilingual `404.html`.
 
 ## Requirements
 
-Node 22.23.4 or later (Astro 7's minimum). With nvm: `nvm install 22 && nvm use 22`.
+Node 22.23.5, pinned in `.nvmrc` (Astro 7 needs 22.23.4 or later). With nvm: `nvm install && nvm use`.
 
 ## Commands
 
@@ -27,6 +27,24 @@ Node 22.23.4 or later (Astro 7's minimum). With nvm: `nvm install 22 && nvm use 
 | `npm run fonts` | Re-subset Noto Serif TC after adding new Chinese characters |
 | `npm run legal:sync -- <app repo>` | Copy the legal texts from the app repo |
 
+## Hosting
+
+- **Netlify** (free plan) builds from `netlify.toml`: production from `main` only, a Deploy
+  Preview for every pull request. The dashboard only connects the repo, names the site
+  (`tcmlearn`) and adds the domain.
+- **Preview-only until launch.** Two build flags, declared in `astro.config.mjs` and set per
+  Netlify context in `netlify.toml`:
+  - `SITE_LAUNCHED` (default `false`): while false, every page has `noindex, nofollow`.
+  - `PUBLIC_UMAMI_WEBSITE_ID` (default empty): when launched and set, landing and legal pages load
+    the cookie-free Umami script (never `/` or the 404 page).
+  Deploy Previews always build with both off. To test a launched build locally:
+  `SITE_LAUNCHED=true PUBLIC_UMAMI_WEBSITE_ID=test-id npm run build`.
+- **Launch** is the `launch` branch (production flag, Umami ID, `www` redirects), merged by the
+  owner by following [docs/launch.md](docs/launch.md), which also covers the Cloudflare DNS
+  records (email records are never touched).
+- **CI** (`.github/workflows/ci.yml`, GitHub Actions) runs `npm ci`, `npm run check` and
+  `npm run build` on every pull request and push to `main`.
+
 ## Where things live
 
 | Path | Contents |
@@ -36,8 +54,10 @@ Node 22.23.4 or later (Astro 7's minimum). With nvm: `nvm install 22 && nvm use 
 | `src/scripts/` | Small browser scripts: hero phone tabs, atlas views and tour, language switch |
 | `src/styles/global.css` | Global styles ported from the design |
 | `src/content/legal/{es,en}/` | Legal texts, byte-identical copies of the app's (do not edit here) |
+| `src/components/SiteHead.astro`, `src/config.ts` | Robots and analytics tags, driven by the build flags |
+| `docs/launch.md` | Owner's launch checklist (Netlify, Cloudflare DNS, Umami, after-launch checks) |
 | `docs/handoff/` | The approved design and handoff notes (read-only reference) |
-| `specs/001-landing-page/` | Spec, plan, tasks and validation guide for this site |
+| `specs/001-landing-page/`, `specs/002-netlify-hosting/` | Spec, plan, tasks and validation guide for the site and its hosting |
 
 ## Updating content
 

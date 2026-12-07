@@ -20,7 +20,12 @@ const target = otherLang(lang);
     <div class="footer-links">
       <a href={legalPath(lang, 'privacidad')}>{t.footer.privacy}</a>
       <a href={legalPath(lang, 'terminos')}>{t.footer.terms}</a>
-      <a href="mailto:support@tcmlearn.com">{t.footer.support}</a>
+      <a
+        href="mailto:support@tcmlearn.com"
+        data-umami-event="contact_email_click"
+        data-umami-event-location="footer"
+        data-umami-event-lang={lang}>{t.footer.support}</a
+      >
       <a
         href={counterpart(path)}
         hreflang={target}

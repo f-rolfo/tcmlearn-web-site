@@ -1,0 +1,73 @@
+---
+/**
+ * Not-found page, served by Netlify for every unknown address. One page in both languages,
+ * since the host serves a single 404. No canonical, no hreflang, never analytics.
+ * Copy is new (not in the design) and pending owner review.
+ */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { es } from '../i18n/es';
+import { en } from '../i18n/en';
+import { landingPath } from '../i18n/routes';
+---
+
+<Base lang="es" title={es.notFound.title} analytics={false}>
+  <Header t={es} onLanding={false} />
+  <main class="nf">
+    <span class="zh nf-mark" aria-hidden="true">氣</span>
+    <section class="nf-block">
+      <h1 class="h">{es.notFound.heading}</h1>
+      <p>{es.notFound.text}</p>
+      <a class="btn red" href={landingPath('es')} hreflang="es">{es.notFound.homeLink}</a>
+    </section>
+    <section class="nf-block" lang="en">
+      <h2 class="h">{en.notFound.heading}</h2>
+      <p>{en.notFound.text}</p>
+      <a class="btn dark" href={landingPath('en')} hreflang="en">{en.notFound.homeLink}</a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 96px 24px;
+    text-align: center;
+  }
+  .nf-mark {
+    font-size: 64px;
+    font-weight: 900;
+    color: #c8102e;
+    line-height: 1;
+  }
+  .nf-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 480px;
+  }
+  .nf-block h1,
+  .nf-block h2 {
+    font-size: 32px;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .dark {
+    background: #1c1917;
+    color: #ffffff;
+  }
+  .red {
+    background: #c8102e;
+    color: #ffffff;
+  }
+  .nf-block p {
+    margin: 0 0 8px;
+    color: #57534e;
+  }
+</style>

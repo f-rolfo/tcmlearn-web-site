@@ -75,6 +75,14 @@ export interface PartnerCard extends Partner {
   placeholder: string;
 }
 
+/** Not-found page copy (new, not in the design; pending owner review). */
+export interface NotFoundContent {
+  title: string;
+  heading: string;
+  text: string;
+  homeLink: string;
+}
+
 export interface LandingContent {
   lang: Lang;
   meta: { title: string; description: string };
@@ -125,4 +133,5 @@ export interface LandingContent {
   };
   contacto: { title: string; text: string; appStore: string; googlePlay: string; email: string };
   footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };
+  notFound: NotFoundContent;
 }

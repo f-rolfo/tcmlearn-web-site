@@ -88,3 +88,10 @@ Not run here: Safari (macOS/iOS) and Firefox passes of scenarios 5–10 and 13 (
 - **Design departures at narrow widths**: institution names wrap below 560 px; hero phone at 90 %
   below 360 px; keyboard focus rings added.
 - **Test suite**: the Playwright + axe checks used here could become `npm test` if approved (R10).
+
+### Note from feature 002 (hosting)
+
+Feature 002 adds `<meta name="robots" content="noindex, nofollow">` to every page until launch
+and the Umami script on launched content pages; this changes nothing else for feature 001.
+All 51 checks above were re-run on the pre-launch build after feature 002 (2026-12-07): 51/51
+pass, still zero third-party requests and zero cookies.

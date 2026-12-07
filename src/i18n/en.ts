@@ -218,4 +218,10 @@ export const en: LandingContent = {
     support: 'Support',
     langSwitchLabel: 'Switch to the Spanish version',
   },
+  notFound: {
+    title: 'Page not found | TCM Learn',
+    heading: 'Page not found',
+    text: 'The address you are looking for does not exist or has moved.',
+    homeLink: 'Go to the home page',
+  },
 };

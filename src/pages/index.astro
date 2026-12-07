@@ -7,6 +7,7 @@
  * Contract: specs/001-landing-page/contracts/routes.md.
  */
 import '../styles/global.css';
+import SiteHead from '../components/SiteHead.astro';
 import { SITE, alternates } from '../i18n/routes';
 ---
 
@@ -16,6 +17,7 @@ import { SITE, alternates } from '../i18n/routes';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TCM Learn</title>
+    <SiteHead analytics={false} />
     <script is:inline>
       (function () {
         var lang;

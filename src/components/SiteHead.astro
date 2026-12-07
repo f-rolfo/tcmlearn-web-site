@@ -1,0 +1,20 @@
+---
+/**
+ * Robots and analytics tags for every page's <head>.
+ * - Not launched (default, and always on Deploy Previews): noindex, nofollow; no analytics.
+ * - Launched with an Umami ID: no robots tag; the cookie-free Umami script on content pages
+ *   only (the language chooser and the 404 page pass analytics={false}).
+ * Contract: specs/002-netlify-hosting/contracts/page-output.md
+ */
+import { SITE_LAUNCHED, UMAMI_WEBSITE_ID, UMAMI_SCRIPT, UMAMI_DOMAINS } from '../config';
+
+interface Props {
+  analytics?: boolean;
+}
+
+const { analytics = true } = Astro.props;
+const loadUmami = SITE_LAUNCHED && UMAMI_WEBSITE_ID !== '' && analytics;
+---
+
+{!SITE_LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
+{loadUmami && <script is:inline defer src={UMAMI_SCRIPT} data-website-id={UMAMI_WEBSITE_ID} data-domains={UMAMI_DOMAINS} />}

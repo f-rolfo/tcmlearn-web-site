@@ -1,14 +1,15 @@
 ---
 /**
  * Document shell for every page: language, meta, canonical and hreflang links,
- * self-hosted fonts and the global stylesheet. No robots meta and no analytics
- * here; the hosting feature adds them.
+ * self-hosted fonts and the global stylesheet, plus the robots/analytics tags from
+ * SiteHead (noindex before launch; Umami on launched content pages).
  */
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 // Only the Noto Serif TC chunks with the site's Chinese characters (scripts/subset-noto.mjs).
 import '../styles/noto-serif-tc.css';
 import '../styles/global.css';
+import SiteHead from '../components/SiteHead.astro';
 import { SITE, alternates } from '../i18n/routes';
 import type { Lang } from '../i18n/types';
 
@@ -16,10 +17,13 @@ interface Props {
   lang: Lang;
   title: string;
   description?: string;
-  path: string;
+  /** Public path for canonical and hreflang links; omitted on the 404 page. */
+  path?: string;
+  /** Load analytics on a launched build (off for the 404 page). */
+  analytics?: boolean;
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, analytics = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,9 +33,10 @@ const { lang, title, description, path } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={SITE + path} />
-    {alternates(path).map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    {path !== undefined && <link rel="canonical" href={SITE + path} />}
+    {path !== undefined && alternates(path).map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <meta name="theme-color" content="#86141E" />
+    <SiteHead analytics={analytics} />
     <slot name="head" />
   </head>
   <body>

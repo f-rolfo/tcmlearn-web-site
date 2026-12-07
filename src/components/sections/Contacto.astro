@@ -15,9 +15,27 @@ const { t } = Astro.props;
     <h2 class="h big">{t.contacto.title}</h2>
     <p>{t.contacto.text}</p>
     <div class="ctas">
-      <a class="btn dark" href="#descargar">{t.contacto.appStore}</a>
-      <a class="btn dark" href="#descargar">{t.contacto.googlePlay}</a>
-      <a class="btn red" href={`mailto:${t.contacto.email}`}>{t.contacto.email}</a>
+      <a
+        class="btn dark"
+        href="#descargar"
+        data-umami-event="app_store_click"
+        data-umami-event-location="contact"
+        data-umami-event-lang={t.lang}>{t.contacto.appStore}</a
+      >
+      <a
+        class="btn dark"
+        href="#descargar"
+        data-umami-event="google_play_click"
+        data-umami-event-location="contact"
+        data-umami-event-lang={t.lang}>{t.contacto.googlePlay}</a
+      >
+      <a
+        class="btn red"
+        href={`mailto:${t.contacto.email}`}
+        data-umami-event="contact_email_click"
+        data-umami-event-location="contact"
+        data-umami-event-lang={t.lang}>{t.contacto.email}</a
+      >
     </div>
   </div>
 </section>

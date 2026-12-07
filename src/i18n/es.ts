@@ -218,4 +218,11 @@ export const es: LandingContent = {
     support: 'Soporte',
     langSwitchLabel: 'Cambiar a la versión en inglés',
   },
+  // Not in the design (404 page); pending owner review.
+  notFound: {
+    title: 'Página no encontrada | TCM Learn',
+    heading: 'Página no encontrada',
+    text: 'La dirección que buscás no existe o cambió.',
+    homeLink: 'Ir al inicio',
+  },
 };

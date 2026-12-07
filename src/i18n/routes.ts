@@ -15,6 +15,13 @@ const LEGAL_PATHS: Record<Lang, Record<LegalKey, string>> = {
 
 export const LEGAL_KEYS: readonly LegalKey[] = ['terminos', 'privacidad', 'creditos'];
 
+/** Every content page, in sitemap order (no chooser, no 404). */
+export const PUBLIC_PATHS: readonly string[] = [
+  `/es/`,
+  `/en/`,
+  ...(['es', 'en'] as const).flatMap((lang) => LEGAL_KEYS.map((key) => LEGAL_PATHS[lang][key])),
+];
+
 export function otherLang(lang: Lang): Lang {
   return lang === 'es' ? 'en' : 'es';
 }

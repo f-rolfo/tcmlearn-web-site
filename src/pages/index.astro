@@ -8,6 +8,8 @@
  */
 import '../styles/global.css';
 import SiteHead from '../components/SiteHead.astro';
+import Footer from '../components/Footer.astro';
+import { es } from '../i18n/es';
 import { SITE, alternates } from '../i18n/routes';
 ---
 
@@ -40,6 +42,7 @@ import { SITE, alternates } from '../i18n/routes';
     {alternates('/').map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
   </head>
   <body>
+    <div class="page-fill">
     <main class="chooser">
       <span class="zh tile" aria-hidden="true">氣</span>
       <p class="h name">TCM Learn</p>
@@ -48,12 +51,14 @@ import { SITE, alternates } from '../i18n/routes';
         <a class="btn" href="/en/" hreflang="en" lang="en">English</a>
       </nav>
     </main>
+    <Footer t={es} lang="es" />
+    </div>
   </body>
 </html>
 
 <style>
   .chooser {
-    min-height: 100vh;
+    padding: 64px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;

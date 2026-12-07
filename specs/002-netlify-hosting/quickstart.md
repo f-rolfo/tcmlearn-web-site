@@ -68,7 +68,10 @@ Node 22.23.5; headless Chrome via a throwaway Playwright + axe script outside th
 | 5 | Pass | `/es/`, `/en/`: 4 tracked links each (`app_store_click`, `google_play_click`, `contact_email_click` ×2) with location and the page's lang; every legal page: footer `contact_email_click`, location `footer` |
 | 6 | Pass | Umami blocked on `/es/`, `/en/`, `/terminos` (launched build): zero page errors; hero tabs still work |
 | 7 | Pass | `robots.txt` matches; `sitemap.xml` well-formed, 8 URLs, `/terminos` ↔ `/en/terms` alternates; `404.html` bilingual, links to `/es/` and `/en/`, no canonical/hreflang, axe clean, no horizontal scroll at 1440 and 320 px |
-| 8–11 | Not run | Need the branch pushed and the repo connected to Netlify (T008–T011) |
+| 8 | Pass | Pull request #1: `CI / quality` passes; Netlify Deploy Preview posted |
+| 9 | Pass | Preview: four security headers, `/_astro/*` immutable cache, `X-Robots-Tag: noindex` from Netlify plus the meta; unknown address → 404 with the bilingual page |
+| 10 | Pass after fix | `directory` format redirected `/terminos` → `/terminos/`; with `preserve`, all 8 content addresses answer 200 exactly, `/terminos/` → 301 `/terminos`, `/es` → 301 `/es/` |
+| 11 | Pass | Production built only from `main` (empty), none from branches |
 | 12 | Not run | `launch` branch not created yet (needs this feature committed) |
 | 13–14 | Owner, after launch | SC-006 and SC-007 |
 

@@ -30,4 +30,5 @@ a{color:#C8102E}a:hover{color:#8E0B20}
 /* Keyboard focus (accessibility addition; not in the design) */
 :focus-visible{outline:2px solid #C8102E;outline-offset:2px}
 .on-dark :focus-visible{outline-color:#FFFFFF}
+.page-fill{min-height:100vh;display:flex;flex-direction:column}.page-fill>main{flex:1 0 auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

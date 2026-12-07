@@ -1,0 +1,152 @@
+---
+/** Hero (#inicio), ported from the design's HERO block. */
+import type { LandingContent } from '../../i18n/types';
+import HeroPhone from '../HeroPhone.astro';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+const check = 'M5 12l5 5l10 -10';
+---
+
+<section id="inicio" class="sec hero-sec on-dark">
+  <div class="bg-words" aria-hidden="true">
+    {
+      t.bgWords.map((w) => (
+        <span
+          class="bg-word"
+          style={`left:${w.x};top:${w.y};color:rgba(255,255,255,${w.alpha});font-size:${w.size};animation:drift ${w.dur} ease-in-out ${w.delay} infinite alternate`}
+        >
+          <span class="zh">{w.zh}</span>
+          {w.name}
+        </span>
+      ))
+    }
+  </div>
+  <div class="wrap hero">
+    <div class="rv hero-copy">
+      <p class="eb">{t.hero.eyebrow}</p>
+      <h1 class="h big">{t.hero.title}</h1>
+      <p class="hero-text">{t.hero.text}</p>
+      <div class="checks">
+        {
+          t.hero.checks.map((item) => (
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={check} />
+              </svg>
+              {item}
+            </span>
+          ))
+        }
+      </div>
+      <div class="ctas">
+        <a class="btn btn-light" href="#descargar">
+          {t.hero.primaryCta}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 18l6 -6M13 6l6 6" />
+          </svg>
+        </a>
+        <a class="btn btn-outline" href="#atlas">{t.hero.secondaryCta}</a>
+      </div>
+      <span class="hint">{t.hero.hint}</span>
+    </div>
+    <div class="phone-col">
+      <HeroPhone t={t} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-sec {
+    position: relative;
+    overflow: hidden;
+    padding: 96px 0 112px;
+    background: linear-gradient(150deg, #9e1b24 0%, #86141e 50%, #5e0b14 100%);
+    color: #ffffff;
+  }
+  .bg-words {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .bg-word {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .bg-word .zh {
+    font-size: 1.35em;
+  }
+  .hero {
+    display: flex;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-copy {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .eb {
+    color: #ffffff;
+    opacity: 0.85;
+  }
+  h1 {
+    font-size: 64px;
+    line-height: 1.04;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .hero-text {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #ffffff;
+    max-width: 540px;
+  }
+  .checks {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+  .checks span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-light {
+    background: #ffffff;
+    color: #86141e;
+  }
+  .btn-outline {
+    border: 1.5px solid #ffffff;
+    color: #ffffff;
+    background: transparent;
+  }
+  .hint {
+    font-size: 14px;
+    color: #ffffff;
+    opacity: 0.85;
+  }
+  .phone-col {
+    flex: 0 0 340px;
+    display: flex;
+    justify-content: center;
+  }
+</style>

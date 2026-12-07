@@ -1,0 +1,86 @@
+---
+/**
+ * Root language chooser (/). It has no content of its own: an inline script sends the
+ * visitor to /es/ or /en/ before anything paints (remembered choice first, then the
+ * browser's preferred languages, Spanish by default) and keeps the #anchor. Without
+ * JavaScript, a meta refresh goes to /es/, and both links are always visible.
+ * Contract: specs/001-landing-page/contracts/routes.md.
+ */
+import '../styles/global.css';
+import { SITE, alternates } from '../i18n/routes';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TCM Learn</title>
+    <script is:inline>
+      (function () {
+        var lang;
+        try {
+          var saved = localStorage.getItem('tcmlearn-lang');
+          if (saved === 'es' || saved === 'en') lang = saved;
+        } catch (e) {}
+        if (!lang) {
+          var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < prefs.length && !lang; i++) {
+            var primary = String(prefs[i]).toLowerCase().split('-')[0];
+            if (primary === 'es' || primary === 'en') lang = primary;
+          }
+        }
+        location.replace('/' + (lang || 'es') + '/' + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/es/" /></noscript>
+    <link rel="canonical" href={SITE + '/'} />
+    {alternates('/').map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+  </head>
+  <body>
+    <main class="chooser">
+      <span class="zh tile" aria-hidden="true">氣</span>
+      <p class="h name">TCM Learn</p>
+      <nav class="links" aria-label="Idioma / Language">
+        <a class="btn" href="/es/" hreflang="es" lang="es">Español</a>
+        <a class="btn" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style>
+  .chooser {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 600;
+  }
+  .name {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .links {
+    display: flex;
+    gap: 12px;
+  }
+  .links .btn {
+    background: #c8102e;
+    color: #ffffff;
+  }
+</style>

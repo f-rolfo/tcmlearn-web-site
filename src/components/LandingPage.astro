@@ -1,0 +1,52 @@
+---
+/** The landing page, rendered from one language's copy (src/i18n/es.ts or en.ts). */
+import type { LandingContent } from '../i18n/types';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Hero from './sections/Hero.astro';
+import Atlas from './sections/Atlas.astro';
+import Aval from './sections/Aval.astro';
+import AppFeatures from './sections/AppFeatures.astro';
+import Contenido from './sections/Contenido.astro';
+import ParaQuien from './sections/ParaQuien.astro';
+import Metodo from './sections/Metodo.astro';
+import Instituciones from './sections/Instituciones.astro';
+import Nosotros from './sections/Nosotros.astro';
+import Contacto from './sections/Contacto.astro';
+
+interface Props {
+  t: LandingContent;
+  path: string;
+}
+
+const { t, path } = Astro.props;
+---
+
+<Base lang={t.lang} title={t.meta.title} description={t.meta.description} path={path}>
+  <div class="page">
+    <Header t={t} onLanding />
+    <main>
+      <Hero t={t} />
+      <Atlas t={t} />
+      <Aval t={t} />
+      <AppFeatures t={t} />
+      <Contenido t={t} />
+      <ParaQuien t={t} />
+      <Metodo t={t} />
+      <Instituciones t={t} />
+      <Nosotros t={t} />
+      <Contacto t={t} />
+    </main>
+    <Footer t={t} lang={t.lang} path={path} />
+  </div>
+</Base>
+
+<style>
+  .page {
+    width: 100%;
+    background: #ffffff;
+    /* The design uses overflow:hidden; clip keeps that without breaking the sticky header. */
+    overflow-x: clip;
+  }
+</style>

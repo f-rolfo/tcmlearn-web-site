@@ -1,0 +1,91 @@
+---
+/** "Vista" and "Cuerpo" option groups for the atlas phone (see atlas-phone.ts). */
+import type { LandingContent } from '../i18n/types';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<div class="atlas-controls">
+  <span class="ctl-label" id="atlas-view-label">{t.atlas.viewLabel}</span>
+  <div class="pills view-pills" role="group" aria-labelledby="atlas-view-label">
+    {
+      t.atlas.views.map((view) => (
+        <button type="button" class="pill" data-mode-btn={view.key} aria-pressed={view.key === 'liso' ? 'true' : 'false'}>
+          {view.name}
+        </button>
+      ))
+    }
+  </div>
+  <span class="ctl-label body-label" id="atlas-body-label">{t.atlas.bodyLabel}</span>
+  <div class="pills body-pills" role="group" aria-labelledby="atlas-body-label">
+    {
+      t.atlas.bodies.map((body) => (
+        <button type="button" class="pill" data-sex-btn={body.key} aria-pressed={body.key === 'm' ? 'true' : 'false'}>
+          {body.name}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '../scripts/atlas-phone';
+</script>
+
+<style>
+  .atlas-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .ctl-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a8a29e;
+  }
+  .body-label {
+    margin-top: 6px;
+  }
+  .pills {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .view-pills {
+    flex-wrap: wrap;
+  }
+  .pill {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fafaf9;
+    background: transparent;
+    transition: all 0.25s;
+  }
+  .view-pills .pill[aria-pressed='true'] {
+    background: #fafaf9;
+    color: #1c1917;
+  }
+  .body-pills .pill[aria-pressed='true'] {
+    background: #c8352b;
+    color: #fafaf9;
+  }
+  .pill:focus-visible {
+    outline-color: #ffffff;
+  }
+</style>

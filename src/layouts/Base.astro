@@ -1,0 +1,40 @@
+---
+/**
+ * Document shell for every page: language, meta, canonical and hreflang links,
+ * self-hosted fonts and the global stylesheet. No robots meta and no analytics
+ * here; the hosting feature adds them.
+ */
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+// Only the Noto Serif TC chunks with the site's Chinese characters (scripts/subset-noto.mjs).
+import '../styles/noto-serif-tc.css';
+import '../styles/global.css';
+import { SITE, alternates } from '../i18n/routes';
+import type { Lang } from '../i18n/types';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  path: string;
+}
+
+const { lang, title, description, path } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={SITE + path} />
+    {alternates(path).map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <meta name="theme-color" content="#86141E" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

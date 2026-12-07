@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TCM Learn — Medicina China para estudiar en serio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1C1917;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8E0B20}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box;position:relative}
+.h{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em;margin:0}.zh{font-family:'Noto Serif TC',serif}
+.eb{font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#C8102E;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(200,16,46,.6)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border-radius:20px;padding:28px;background:#FFFFFF;box-sizing:border-box;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(120,20,30,.35)}
+.nav a{color:#44403C;text-decoration:none;font-size:15px}.nav a:hover{color:#C8102E}
+.tab{background:none;border:0;cursor:pointer;font:inherit;padding:4px 0;min-width:44px;min-height:44px}.scr{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes drift{from{translate:0 0}to{translate:18px -22px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes sh{to{background-position:-200% 0}}@keyframes dash{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes pulse{0%{r:5;opacity:1}100%{r:22;opacity:0}}@keyframes scan{0%{transform:translateY(-80px)}100%{transform:translateY(660px)}}
+.mer{stroke-dasharray:700;animation:dash 3.2s ease-out infinite alternate}
+.dm{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+@keyframes fing{0%,10%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}15%,18%{opacity:.5;transform:translate(-50%,-50%) scale(1)}20%{opacity:.5;transform:translate(-50%,-50%) scale(.8)}25%,100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+@keyframes rip{0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:.9}32%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+@keyframes selm{0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}23%,86%{opacity:1;transform:translate(-50%,-50%) scale(1)}90%,100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes card{0%,21%{opacity:0;transform:translateY(20px)}24%,86%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes rv{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:900px){.g2,.g4{grid-template-columns:repeat(1,minmax(0,1fr))}.hero{flex-direction:column}.navl{display:none!important}.big{font-size:44px!important}.sec{padding:72px 0!important}.capas{display:none!important}}
+</style>
+</helmet>
+<div style="width:100%;background:#FFFFFF;overflow:hidden">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #F3DADA">
+<div class="wrap nav" style="display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px">
+<a href="#inicio" style="display:flex;align-items:center;gap:10px;color:#1C1917">
+<span class="zh" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#E11D48,#9F1239);color:#FFFFFF;font-size:22px;font-weight:600">氣</span>
+<span class="h" style="font-size:19px;font-weight:700">TCM Learn</span>
+</a>
+<nav class="navl" style="display:flex;gap:28px;align-items:center">
+<a href="#atlas">Atlas 3D</a><a href="#app">La app</a><a href="#contenido">Contenido</a><a href="#metodo">Método</a><a href="#instituciones">Instituciones</a><a href="#nosotros">Nosotros</a>
+</nav>
+<a class="btn" href="#contacto" style="background:#C8102E;color:#FFFFFF;min-height:44px">Hablemos</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="sec" style="position:relative;overflow:hidden;padding:96px 0 112px;background:linear-gradient(150deg,#9E1B24 0%,#86141E 50%,#5E0B14 100%);color:#FFFFFF">
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+<sc-for list="{{bgWords}}" as="w" hint-placeholder-count="18">
+<span style="position:absolute;left:{{w.x}};top:{{w.y}};display:flex;align-items:baseline;gap:10px;white-space:nowrap;color:rgba(255,255,255,{{w.a}});font-size:{{w.size}};font-weight:600;animation:drift {{w.dur}} ease-in-out {{w.delay}} infinite alternate"><span class="zh" style="font-size:1.35em">{{w.zh}}</span>{{w.name}}</span>
+</sc-for>
+</div>
+<div class="wrap hero" style="display:flex;gap:64px;align-items:center">
+<div class="rv" style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<p class="eb" style="color:#FFFFFF;opacity:.85">Acupuntura · Moxibustión · Fitoterapia · Auriculoterapia</p>
+<h1 class="h big" style="font-size:64px;line-height:1.04;font-weight:700;color:#FFFFFF">El contenido más completo de MTC en un solo lugar.</h1>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#FFFFFF;max-width:540px">Manual, atlas 3D de puntos, videos de práctica y repaso inteligente. Todo lo que necesitás para estudiar MTC, en español y en tu bolsillo.</p>
+<div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;font-weight:500;color:#FFFFFF">
+<span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Hecho por profesionales de MTC</span>
+<span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>iOS, Android y web</span>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn" href="#descargar" style="background:#FFFFFF;color:#86141E">Descargar la app
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 18l6 -6M13 6l6 6"/></svg></a>
+<a class="btn" href="#atlas" style="border:1.5px solid #FFFFFF;color:#FFFFFF;background:transparent">Ver el atlas 3D</a>
+</div>
+<span style="font-size:14px;color:#FFFFFF;opacity:.85">Tocá las pestañas del celular para recorrer la app →</span>
+</div>
+
+<!-- PHONE (navegable, capturas reales de la app) -->
+<div style="flex:0 0 340px;display:flex;justify-content:center">
+<div style="position:relative;width:322px;height:662px;filter:drop-shadow(0 40px 50px rgba(120,40,20,0.28))">
+<sc-for list="{{phoneShots}}" as="ps" hint-placeholder-count="5">
+<img src="{{ps.src}}" alt="{{ps.alt}}" style="position:absolute;inset:0;width:322px;height:662px;opacity:{{ps.op}};transition:opacity .35s ease">
+</sc-for>
+<nav aria-label="Pestañas de la app" style="position:absolute;left:22px;right:22px;top:574px;height:62px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+<button type="button" class="tab" onClick="{{tb.pick}}" aria-label="{{tb.name}}" style="width:100%;height:100%;border-radius:30px"></button>
+</sc-for>
+</nav>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ATLAS 3D en celular (capturas reales del prototipo) -->
+<section id="atlas" class="sec" style="padding:112px 0;background:linear-gradient(180deg,#1C0A0F,#2A0D15);color:#FAFAF9">
+<div class="wrap g2" style="align-items:center;gap:64px">
+<div class="rv" style="display:flex;flex-direction:column;gap:24px">
+<p class="eb" style="color:#FB7185">El atlas 3D</p>
+<h2 class="h big" style="font-size:56px;line-height:1.04;font-weight:700">Atlas 3D interactivo completo</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#D6D3D1">Cuerpo femenino y masculino en 3D, con los 14 meridianos, sus puntos, el esqueleto y los órganos con sus canales internos. Tocá un punto y aparece su ficha.</p>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#A8A29E">Vista</span>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);flex-wrap:wrap">
+<sc-for list="{{modes}}" as="md" hint-placeholder-count="3">
+<button type="button" onClick="{{md.pick}}" style="min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:{{md.wcolor}};background:{{md.wbg}};transition:all .25s">{{md.name}}</button>
+</sc-for>
+</div>
+<span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#A8A29E;margin-top:6px">Cuerpo</span>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16)">
+<sc-for list="{{sexes}}" as="sx" hint-placeholder-count="2">
+<button type="button" onClick="{{sx.pick}}" style="min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:{{sx.wcolor}};background:{{sx.wbg}};transition:all .25s">{{sx.name}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="rv" style="display:flex;justify-content:center">
+<div style="position:relative;width:360px;max-width:100%;aspect-ratio:644 / 1324;filter:drop-shadow(0 50px 60px rgba(0,0,0,0.55))">
+<sc-for list="{{tabletShots}}" as="tsh" hint-placeholder-count="6">
+<img src="{{tsh.src}}" alt="{{tsh.alt}}" style="position:absolute;inset:0;width:100%;height:100%;opacity:{{tsh.op}};transition:opacity .6s ease">
+</sc-for>
+<sc-if value="{{showDemo}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+<span class="dm" style="left:{{demoX}};top:{{demoY}};width:40px;height:40px;background:rgba(31,26,21,0.35);border:2px solid rgba(255,255,255,0.9);animation-name:fing"></span>
+<span class="dm" style="left:{{demoX}};top:{{demoY}};width:26px;height:26px;border:2px solid #C8352B;animation-name:rip"></span>
+<span class="dm" style="left:{{demoX}};top:{{demoY}};width:15px;height:15px;border:2.5px solid #C8352B;background:rgba(200,53,43,0.18);animation-name:selm"></span>
+<img src="../assets/phone-sheet-vc17.webp" alt="" style="position:absolute;left:6.83%;top:54.5%;width:85.7%;border-radius:6%;box-shadow:0 12px 32px rgba(40,25,10,0.28);opacity:0;animation:card 7s cubic-bezier(.2,.7,.3,1) infinite">
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AVAL -->
+<section style="padding:24px 0;background:#FFFFFF;border-bottom:1px solid #F3DADA">
+<div class="wrap rv" style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#78716C;white-space:nowrap">Avalado por</span>
+<div style="display:flex;align-items:center;gap:12px">
+<img src="../assets/logo-iamtc.webp" alt="Logo del Instituto Americano de Medicina Tradicional China (IAMTC)" style="width:56px;height:56px;object-fit:contain">
+<span style="font-size:14px;font-weight:600;color:#44403C;white-space:nowrap">Instituto Americano de Medicina Tradicional China</span>
+</div>
+<span style="width:1px;height:36px;background:#E7E5E4"></span>
+<div style="display:flex;align-items:center;gap:12px">
+<img src="../assets/logo-fundacion.webp" alt="Logo de la Fundación Cultural Tradicional China" style="width:60px;height:56px;object-fit:contain">
+<span style="font-size:14px;font-weight:600;color:#44403C;white-space:nowrap">Fundación Cultural Tradicional China</span>
+</div>
+</div>
+</section>
+
+<!-- 01 LA APP -->
+<section id="app" class="sec" style="padding:112px 0;background:#FFFFFF">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div class="rv" style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<p class="eb">01 — La app</p>
+<h2 class="h" style="font-size:48px;line-height:1.08;font-weight:700">Una formación completa.</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#57534E">La más innovadora manera de aprender.</p>
+</div>
+<div class="g2">
+<sc-for list="{{features}}" as="f" hint-placeholder-count="4">
+<div class="card rv" style="display:flex;flex-direction:column;gap:14px;background:{{f.tint}};border:1px solid {{f.line}}">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:{{f.color}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"/></svg></span>
+<span class="zh" style="font-size:40px;font-weight:900;color:{{f.color}};opacity:.25">{{f.zh}}</span>
+</div>
+<h3 class="h" style="font-size:24px;font-weight:600">{{f.name}}</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#44403C">{{f.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 02 CONTENIDO -->
+<section id="contenido" class="sec" style="padding:112px 0;background:linear-gradient(150deg,#9E1B24 0%,#86141E 50%,#5E0B14 100%);color:#FFFFFF">
+<div class="wrap g2" style="align-items:center;gap:64px">
+<div class="rv" style="display:flex;flex-direction:column;gap:16px">
+<p class="eb" style="color:#FFFFFF;opacity:.85">02 — Contenido</p>
+<h2 class="h" style="font-size:48px;line-height:1.08;font-weight:700;color:#FFFFFF">De la teoría a la práctica.</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#FFFFFF">Cada disciplina con el mismo nivel de detalle, avalado por profesionales.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+<div class="card rv" style="display:flex;gap:20px;align-items:center;padding:20px 24px">
+<span class="zh" style="font-size:26px;line-height:1;font-weight:600;color:#FFFFFF;background:{{a.color}};border-radius:14px;width:72px;height:64px;flex:0 0 72px;display:flex;align-items:center;justify-content:center">{{a.zh}}</span>
+<div style="display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:64px">
+<span class="h" style="font-size:20px;font-weight:600;line-height:1.2;color:#1C1917">{{a.name}}</span>
+<span style="font-size:15px;line-height:1.55;color:#57534E">{{a.text}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 03 PARA QUIEN -->
+<section id="para-quien" class="sec" style="padding:112px 0;background:#FFFFFF">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div class="rv" style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<p class="eb">03 — Para quién</p>
+<h2 class="h" style="font-size:48px;line-height:1.08;font-weight:700">Una app para toda la comunidad de MTC.</h2>
+</div>
+<div class="g4">
+<sc-for list="{{audiences}}" as="u" hint-placeholder-count="4">
+<div class="card rv" style="border-top:4px solid {{u.color}};box-shadow:0 1px 0 #F5F5F4,0 10px 30px -20px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px">
+<h3 class="h" style="font-size:20px;font-weight:600;color:{{u.color}}">{{u.name}}</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#57534E">{{u.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 04 METODO -->
+<section id="metodo" class="sec" style="padding:112px 0;background:linear-gradient(180deg,#1C0A0F,#2A0D15);color:#FAFAF9">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div class="rv" style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<p class="eb" style="color:#FFFFFF">04 — Método</p>
+<h2 class="h" style="font-size:48px;line-height:1.08;font-weight:700;color:#FFFFFF">Cómo se estudia<br>con TCM Learn.</h2>
+</div>
+<div class="g4">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div class="card rv" style="display:flex;flex-direction:column;gap:12px">
+<span class="h" style="font-size:44px;font-weight:700;color:#C8352B">/{{s.n}}</span>
+<h3 class="h" style="font-size:24px;font-weight:600;color:#1C1917">{{s.name}}</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#57534E">{{s.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 05 INSTITUCIONES -->
+<section id="instituciones" class="sec" style="position:relative;padding:112px 0;background:linear-gradient(135deg,#9F1239,#6B0F1F 60%,#3B0A14);color:#FAFAF9">
+<div class="wrap g2" style="align-items:center;gap:64px">
+<div class="rv" style="display:flex;flex-direction:column;gap:20px">
+<p class="eb" style="color:#FFFFFF">05 — Instituciones</p>
+<h2 class="h" style="font-size:48px;line-height:1.08;font-weight:700">Tu escuela,<br>tu espacio propio.</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#FFFFFF">Cada institución tiene su espacio dentro de TCM Learn: sus alumnos, sus profesores y sus cursos, con el contenido de la app como base común.</p>
+<div><a class="btn" href="#contacto" style="background:#FFFFFF;color:#9F1239">Pedir una demo</a></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{inst}}" as="i" hint-placeholder-count="4">
+<div class="rv" style="display:flex;gap:16px;align-items:center;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:18px 20px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>
+<span style="font-size:16px">{{i}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 06 QUIENES SOMOS -->
+<section id="nosotros" class="sec" style="padding:112px 0;background:#FFFFFF;color:#1C1917">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div class="g2" style="align-items:start;gap:64px">
+<div class="rv" style="display:flex;flex-direction:column;gap:16px">
+<p class="eb">06 — Quiénes somos</p>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;align-self:flex-start;max-width:100%">
+<h2 style="margin:0"><img src="../assets/maindscode-logo-horizontal.svg" alt="MaindsCode LLC" style="display:block;height:88px;width:auto;max-width:100%"></h2>
+<p style="margin:0;font-size:15px;font-weight:600;letter-spacing:0.04em;color:#2563D8;text-align:center">Software · Inteligencia artificial · Cloud</p>
+</div>
+</div>
+<div class="rv" style="display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:18px;line-height:1.7;color:#44403C">Somos una empresa de desarrollo de software que diseña y construye productos digitales con la última tecnología: apps móviles y web, infraestructura en la nube e inteligencia artificial aplicada.</p>
+<p style="margin:0;font-size:18px;line-height:1.7;color:#44403C">Combinamos oficio de ingeniería con IA para llevar ideas a producción rápido y con calidad, en productos pensados para durar y crecer.</p>
+</div>
+</div>
+
+<div class="rv" style="display:flex;flex-direction:column;gap:14px;max-width:820px;padding-top:40px;border-top:1px solid #F3DADA">
+<h3 class="h" style="font-size:28px;font-weight:600;color:#1C1917">Una alianza para la Medicina China</h3>
+<p style="margin:0;font-size:18px;line-height:1.7;color:#44403C">Para crear TCM Learn nos asociamos con el Instituto Americano de Medicina Tradicional China y la Fundación Cultural Tradicional China. Ellos aportan el conocimiento y la revisión profesional de cada contenido; nosotros, la tecnología para llevarlo a una app moderna, al alcance de toda la comunidad.</p>
+</div>
+
+<div class="g2">
+<div class="card rv" style="display:flex;flex-direction:column;gap:16px;border:1px solid #F3DADA;background:#FFFBF8">
+<div style="display:flex;align-items:center;gap:16px">
+<img src="../assets/logo-iamtc.webp" alt="Logo del Instituto Americano de Medicina Tradicional China (IAMTC)" style="width:64px;height:64px;object-fit:contain">
+<h3 class="h" style="font-size:20px;font-weight:600;color:#1C1917">Instituto Americano de Medicina Tradicional China</h3>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#78716C;border:1.5px dashed #E7C9C9;border-radius:12px;padding:16px">[Presentación del IAMTC — texto a completar]</p>
+</div>
+<div class="card rv" style="display:flex;flex-direction:column;gap:16px;border:1px solid #F3DADA;background:#FFFBF8">
+<div style="display:flex;align-items:center;gap:16px">
+<img src="../assets/logo-fundacion.webp" alt="Logo de la Fundación Cultural Tradicional China" style="width:68px;height:64px;object-fit:contain">
+<h3 class="h" style="font-size:20px;font-weight:600;color:#1C1917">Fundación Cultural Tradicional China</h3>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#78716C;border:1.5px dashed #E7C9C9;border-radius:12px;padding:16px">[Presentación de la Fundación — texto a completar]</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="sec" style="position:relative;padding:128px 0;background:linear-gradient(160deg,#FFF1F2 0%,#FFF7ED 55%,#ECFDF5 100%)">
+<div class="wrap rv" style="display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
+<span id="descargar" class="zh" style="font-size:72px;font-weight:900;line-height:1;color:#C8352B;animation:bob 6s ease-in-out infinite">氣</span>
+<h2 class="h big" style="font-size:56px;line-height:1.05;font-weight:700;max-width:760px">Empezá a estudiar hoy.</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#1C1917;max-width:560px">Disponible próximamente en App Store y Google Play. ¿Sos docente o representás a una institución? Escribinos.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+<a class="btn" href="#descargar" style="background:#1C1917;color:#FFFFFF">App Store — [LINK]</a>
+<a class="btn" href="#descargar" style="background:#1C1917;color:#FFFFFF">Google Play — [LINK]</a>
+<a class="btn" href="mailto:support@tcmlearn.com" style="background:#C8102E;color:#FFFFFF">support@tcmlearn.com</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#16070B;padding:14px 0">
+<div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:#A8A29E">
+<span style="display:flex;align-items:center;gap:10px"><span class="zh" style="color:#E0473B;font-size:16px">氣</span>© 2026 TCM Learn</span>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<a href="#privacidad" style="color:#D6D3D1;text-decoration:none">Privacidad</a><a href="#terminos" style="color:#D6D3D1;text-decoration:none">Términos</a><a href="mailto:support@tcmlearn.com" style="color:#D6D3D1;text-decoration:none">Soporte</a><a href="#inicio" style="color:#D6D3D1;text-decoration:none">ES · EN</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'liso', sex: 'm', pt: 0, auto: true, tab: 'inicio', vistaOpen: false }; }
+  componentDidMount() {
+    this.t = setInterval(() => {
+      const s = this.state; const next = { pt: (s.pt + 1) % 3 };
+      if (s.auto && next.pt === 0) { next.mode = { liso: 'rx', rx: 'org', org: 'liso' }[s.mode]; if (next.mode === 'liso') next.sex = s.sex === 'm' ? 'f' : 'm'; }
+      this.setState(next);
+    }, 2400);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const I = {
+      yin: 'M12 3a4.5 4.5 0 0 0 0 9a4.5 4.5 0 0 1 0 9M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+      script: 'M17 20h-11a3 3 0 0 1 0 -6h11a3 3 0 0 0 0 6h1a3 3 0 0 0 3 -3v-11a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v8',
+      target: 'M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+      needle: 'M3 21c-.667 -.667 3.262 -6.236 11.785 -16.709a3.5 3.5 0 1 1 5.078 4.791c-10.575 8.612 -16.196 12.585 -16.863 11.918zM17.5 6.5l-1 1',
+      brain: 'M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8M17.5 16a3.5 3.5 0 0 0 0 -7h-.5M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0M6.5 16a3.5 3.5 0 0 1 0 -7h.5M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10',
+      leaf: 'M5 21c.5 -4.5 2.5 -8 7 -10M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z',
+      ear: 'M6 10a7 7 0 1 1 13 3.6a10 10 0 0 1 -2 2a8 8 0 0 0 -2 3a4.5 4.5 0 0 1 -6.8 1.4M10 10a3 3 0 1 1 5 2.2'
+    };
+    const male = 'M134 92 C134 104 132 110 126 114 C108 120 92 124 84 136 C76 150 72 180 68 220 C64 260 58 300 54 330 C52 344 56 352 62 350 C68 348 70 338 72 326 C78 292 86 258 92 226 C94 214 98 206 100 210 C102 240 100 280 104 320 C106 340 104 360 106 380 C108 440 112 500 116 560 C118 590 116 610 120 618 C126 626 140 624 140 612 C140 590 142 560 144 520 C146 480 146 440 150 400 C154 440 154 480 156 520 C158 560 160 590 160 612 C160 624 174 626 180 618 C184 610 182 590 184 560 C188 500 192 440 194 380 C196 360 194 340 196 320 C200 280 198 240 200 210 C202 206 206 214 208 226 C214 258 222 292 228 326 C230 338 232 348 238 350 C244 352 248 344 246 330 C242 300 236 260 232 220 C228 180 224 150 216 136 C208 124 192 120 174 114 C168 110 166 104 166 92 Z';
+    const female = 'M136 92 C136 104 134 110 128 116 C112 122 98 128 92 140 C84 154 80 184 76 222 C72 262 64 300 58 330 C56 344 60 352 66 350 C72 348 74 338 76 326 C82 292 90 258 96 226 C98 214 102 208 104 212 C104 240 96 280 96 318 C96 342 98 362 102 384 C106 440 112 500 116 560 C118 590 116 610 120 618 C126 626 140 624 140 612 C140 590 142 560 144 520 C146 480 146 440 150 404 C154 440 154 480 156 520 C158 560 160 590 160 612 C160 624 174 626 180 618 C184 610 182 590 184 560 C188 500 194 440 198 384 C202 362 204 342 204 318 C204 280 196 240 196 212 C198 208 202 214 204 226 C210 258 218 292 224 326 C226 338 228 348 234 350 C240 352 244 344 242 330 C236 300 228 262 224 222 C220 184 216 154 208 140 C202 128 188 122 172 116 C166 110 164 104 164 92 Z';
+    const s = this.state, m = s.mode;
+    const pts = [
+      { x: 70, y: 310, code: 'P7', name: 'Lieque', zh: '列缺', mer: 'Meridiano de Pulmón', color: '#E11D48' },
+      { x: 66, y: 340, code: 'IG4', name: 'Hegu', zh: '合谷', mer: 'Meridiano de Intestino Grueso', color: '#EA580C' },
+      { x: 125, y: 470, code: 'E36', name: 'Zusanli', zh: '足三里', mer: 'Meridiano de Estómago', color: '#B45309' }
+    ];
+    const modeDefs = [
+      { k: 'liso', name: 'Liso', text: 'Puntos y meridianos' },
+      { k: 'rx', name: 'Rayos X', text: 'Puntos, meridianos y canales internos' },
+      { k: 'org', name: 'Órganos', text: 'Solo canales internos' }
+    ];
+    const tabDefs = [['inicio', 'Inicio', I.yin], ['manual', 'Manual', I.script], ['atlas', 'Atlas', I.target], ['practica', 'Práctica', I.needle], ['repaso', 'Repaso', I.brain]];
+    const PH = { inicio: '../assets/phone-inicio.webp', manual: '../assets/phone-manual.webp', atlas: '../assets/phone-atlas.webp', practica: '../assets/phone-practica.webp', repaso: '../assets/phone-repaso.webp' };
+    const TB = { 'liso-m': '../assets/phone-atlas-liso-m.webp', 'liso-f': '../assets/phone-atlas-liso-f.webp', 'rx-m': '../assets/phone-atlas-xray-m.webp', 'rx-f': '../assets/phone-atlas-xray-f.webp', 'org-m': '../assets/phone-atlas-organs-m.webp', 'org-f': '../assets/phone-atlas-organs-f.webp' };
+    const modeLabel = { liso: 'Liso', rx: 'Rayos X', org: 'Órganos' };
+    const sexLabel = { m: 'masculino', f: 'femenino' };
+    const tKey = m + '-' + s.sex;
+    return {
+      bgWords: [
+        { zh: '針灸', name: 'Acupuntura', x: '3%', y: '8%', a: '.09', size: '22px', rot: '-6deg', dur: '9s', delay: '-0.0s' },
+        { zh: '經絡', name: 'Meridianos', x: '38%', y: '4%', a: '.07', size: '18px', rot: '4deg', dur: '11s', delay: '-1.3s' },
+        { zh: '耳針', name: 'Auriculoterapia', x: '70%', y: '6%', a: '.08', size: '20px', rot: '-3deg', dur: '13s', delay: '-2.6s' },
+        { zh: '艾灸', name: 'Moxibustión', x: '58%', y: '22%', a: '.06', size: '16px', rot: '7deg', dur: '15s', delay: '-3.9s' },
+        { zh: '中藥', name: 'Fitoterapia', x: '8%', y: '30%', a: '.07', size: '17px', rot: '3deg', dur: '17s', delay: '-5.2s' },
+        { zh: '穴位', name: 'Atlas 3D', x: '86%', y: '26%', a: '.09', size: '22px', rot: '-8deg', dur: '9s', delay: '-6.5s' },
+        { zh: '氣', name: 'Qi', x: '44%', y: '40%', a: '.05', size: '30px', rot: '-4deg', dur: '11s', delay: '-7.8s' },
+        { zh: '陰陽', name: 'Yin Yang', x: '2%', y: '55%', a: '.08', size: '19px', rot: '6deg', dur: '13s', delay: '-9.1s' },
+        { zh: '五行', name: 'Cinco elementos', x: '26%', y: '62%', a: '.06', size: '16px', rot: '-5deg', dur: '15s', delay: '-10.4s' },
+        { zh: '診斷', name: 'Diagnóstico', x: '80%', y: '48%', a: '.07', size: '18px', rot: '5deg', dur: '17s', delay: '-11.7s' },
+        { zh: '經絡', name: 'Canales', x: '62%', y: '68%', a: '.08', size: '21px', rot: '-7deg', dur: '9s', delay: '-13.0s' },
+        { zh: '推拿', name: 'Masaje', x: '12%', y: '80%', a: '.07', size: '18px', rot: '-2deg', dur: '11s', delay: '-14.3s' },
+        { zh: '拔罐', name: 'Ventosas', x: '40%', y: '86%', a: '.085', size: '20px', rot: '8deg', dur: '13s', delay: '-15.6s' },
+        { zh: '針法', name: 'Técnicas', x: '74%', y: '88%', a: '.06', size: '17px', rot: '-6deg', dur: '15s', delay: '-16.9s' },
+        { zh: '臟腑', name: 'Zang-Fu', x: '90%', y: '70%', a: '.07', size: '16px', rot: '3deg', dur: '17s', delay: '-18.2s' },
+        { zh: '方劑', name: 'Fórmulas', x: '52%', y: '52%', a: '.05', size: '15px', rot: '2deg', dur: '9s', delay: '-19.5s' },
+        { zh: '舌診', name: 'Lengua', x: '22%', y: '16%', a: '.06', size: '15px', rot: '-9deg', dur: '11s', delay: '-20.8s' },
+        { zh: '脈', name: 'Pulso', x: '92%', y: '12%', a: '.07', size: '24px', rot: '5deg', dur: '13s', delay: '-22.1s' }
+      ],
+      showDemo: m === 'liso', demoX: '50%', demoY: s.sex === 'f' ? '35.2%' : '34.7%',
+      phoneShots: Object.keys(PH).map((k) => ({ src: PH[k], alt: 'Pantalla ' + k + ' de la app TCM Learn', op: s.tab === k ? 1 : 0 })),
+      tabletShots: Object.keys(TB).map((k) => { const [mm, sx] = k.split('-'); return { src: TB[k], alt: 'Atlas 3D en el celular, vista ' + modeLabel[mm] + ', cuerpo ' + sexLabel[sx], op: k === tKey ? 1 : 0 }; }),
+      isInicio: s.tab === 'inicio', isManual: s.tab === 'manual', isAtlas: s.tab === 'atlas', isPractica: s.tab === 'practica', isRepaso: s.tab === 'repaso',
+      tabs: tabDefs.map(([k, n, ic]) => ({ name: n, icon: ic, pick: () => this.setState({ tab: k }), color: s.tab === k ? '#C8102E' : '#78716C', pill: s.tab === k ? '#FFE4E6' : 'transparent' })),
+      body: s.sex === 'f' ? female : male,
+      bodyFill: m === 'liso' ? 'url(#skin)' : m === 'rx' ? 'rgba(56,189,248,0.10)' : 'rgba(231,229,228,0.35)',
+      bodyStroke: m === 'liso' ? '#E7A98F' : m === 'rx' ? '#38BDF8' : '#D6D3D1',
+      stageBg: m === 'rx' ? '#F0F9FF' : '#FAFAF9',
+      merOp: m === 'org' ? 0 : 1, intOp: m === 'liso' ? 0 : 1, skelOp: m === 'rx' ? 1 : 0, orgOp: m === 'org' ? 1 : 0,
+      modeName: modeDefs.find((d) => d.k === m).name,
+      vistaOpen: s.vistaOpen,
+      toggleVista: () => this.setState({ vistaOpen: !s.vistaOpen }),
+      modes: modeDefs.map((d) => ({ ...d, wbg: m === d.k ? '#FAFAF9' : 'transparent', wcolor: m === d.k ? '#1C1917' : '#FAFAF9', pick: () => this.setState({ mode: d.k, auto: false, vistaOpen: false }), bg: m === d.k ? '#FFF1F2' : 'transparent', color: m === d.k ? '#C8102E' : '#1C1917' })),
+      sexes: [['f', 'Femenino'], ['m', 'Masculino']].map(([k, n]) => ({ name: n, wbg: s.sex === k ? '#C8352B' : 'transparent', wcolor: '#FAFAF9', pick: () => this.setState({ sex: k }), bg: s.sex === k ? '#C8102E' : 'transparent', color: s.sex === k ? '#FFFFFF' : '#44403C' })),
+      cur: pts[s.pt],
+      dots: [{ x: 98, y: 180 }, { x: 84, y: 250 }, { x: 202, y: 180 }, { x: 216, y: 250 }, { x: 230, y: 310 }, { x: 128, y: 300 }, { x: 172, y: 300 }, { x: 175, y: 470 }, { x: 150, y: 200 }, { x: 150, y: 280 }],
+      merList: [
+        { code: 'P', name: 'Pulmón', color: '#E11D48' }, { code: 'IG', name: 'Intestino Grueso', color: '#EA580C' },
+        { code: 'E', name: 'Estómago', color: '#D97706' }, { code: 'VC', name: 'Vaso Concepción', color: '#7C3AED' }
+      ],
+      videos: [
+        { name: 'Inserción perpendicular', len: 'Técnica básica', bg: 'linear-gradient(135deg,#E11D48,#F97316)' },
+        { name: 'Inserción oblicua', len: 'Técnica básica', bg: 'linear-gradient(135deg,#0F766E,#2EC4B6)' },
+        { name: 'Manipulación de la aguja', len: 'Técnica intermedia', bg: 'linear-gradient(135deg,#7C3AED,#C084FC)' }
+      ],
+      decks: [
+        { name: 'Puntos de Pulmón', lvl: 'Nivel 1', due: '12 hoy' },
+        { name: 'Meridianos', lvl: 'Nivel 2', due: '6 hoy' },
+        { name: 'Diagnóstico', lvl: 'Nivel 1', due: 'Al día' }
+      ],
+      marquee: [].concat(...[0, 1].map(() => [
+        { zh: '針灸', name: 'Acupuntura' }, { zh: '經絡', name: 'Meridianos' }, { zh: '耳針', name: 'Auriculoterapia' },
+        { zh: '艾灸', name: 'Moxibustión' }, { zh: '中藥', name: 'Fitoterapia' }, { zh: '穴位', name: 'Atlas 3D' }
+      ])),
+      tiles: [
+        { name: 'Teoría', zh: '理論', icon: I.yin }, { name: 'Meridianos', zh: '經絡', icon: I.target },
+        { name: 'Técnicas', zh: '針法', icon: I.needle }, { name: 'Diagnóstico', zh: '診斷', icon: I.script },
+        { name: 'Auriculoterapia', zh: '耳針', icon: I.ear }, { name: 'Hierbas', zh: '中藥', icon: I.leaf }
+      ],
+      features: [
+        { name: 'Manual', zh: '書', icon: I.script, color: '#E11D48', tint: '#FFF1F2', line: '#FECDD3', text: 'Teoría organizada por secciones, con lectura limpia, tablas pensadas para el celular y tu avance marcado capítulo por capítulo.' },
+        { name: 'Atlas 3D', zh: '穴', icon: I.target, color: '#E11D48', tint: '#FFF1F2', line: '#FECDD3', text: 'Cuerpo femenino y masculino con puntos, meridianos y canales internos. Vistas Liso, Rayos X y Órganos.' },
+        { name: 'Práctica', zh: '針', icon: I.needle, color: '#E11D48', tint: '#FFF1F2', line: '#FECDD3', text: 'Videos de técnica organizados por categoría, para ver cómo se hace antes de hacerlo.' },
+        { name: 'Repaso', zh: '習', icon: I.brain, color: '#E11D48', tint: '#FFF1F2', line: '#FECDD3', text: 'Preguntas de opción múltiple y respuesta escrita con repetición espaciada. Vos elegís el nivel de cada mazo.' }
+      ],
+      areas: [
+        { name: 'Acupuntura', zh: '針灸', color: '#C8352B', text: 'Puntos, meridianos y técnicas, con ubicación en el atlas 3D.' },
+        { name: 'Auriculoterapia', zh: '耳針', color: '#C8352B', text: 'Modelo 3D de oreja con sus puntos, con la misma mecánica que el atlas del cuerpo.' },
+        { name: 'Moxibustión', zh: '艾灸', color: '#C8352B', text: 'Fundamentos y aplicación práctica.' },
+        { name: 'Fitoterapia', zh: '中藥', color: '#C8352B', text: 'Hierbas y fórmulas de la farmacopea china.' }
+      ],
+      audiences: [
+        { name: 'Estudiantes', color: '#E11D48', text: 'Toda la carrera en un solo lugar, para leer, ubicar puntos y repasar antes de cada examen.' },
+        { name: 'Profesores', color: '#E11D48', text: 'Un material común para dar clase y seguir el avance de tus alumnos.' },
+        { name: 'Instituciones', color: '#E11D48', text: 'Un espacio propio para tu escuela, con sus alumnos y sus cursos.' },
+        { name: 'Autodidactas', color: '#E11D48', text: 'Si te interesa la Medicina China, podés usar la app por tu cuenta.' }
+      ],
+      steps: [
+        { n: '01', name: 'Leer', text: 'Entendés la teoría en el Manual, a tu ritmo.' },
+        { n: '02', name: 'Ubicar', text: 'Encontrás cada punto y su meridiano en el atlas 3D.' },
+        { n: '03', name: 'Ver', text: 'Mirás la técnica en video antes de practicarla.' },
+        { n: '04', name: 'Repasar', text: 'Fijás lo aprendido con repasos que vuelven cuando hace falta.' }
+      ],
+      inst: [
+        'Alumnos y profesores agrupados por institución',
+        'Cursos y licencias gestionados por la escuela',
+        'Reportes de avance para el equipo docente',
+        'Contenido avalado y revisado por profesionales de MTC'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

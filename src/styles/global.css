@@ -1,0 +1,33 @@
+/*
+ * Global styles, ported from the approved design's <helmet><style> block
+ * (docs/handoff/design/Main.dc.local.html). Keep values in sync with the design.
+ * Changes from the design: self-hosted font family names, unused keyframes removed
+ * (mq, sh, dash, pulse, scan, .mer), and the focus styles at the end.
+ */
+body{margin:0;font-family:'Inter Variable',Inter,system-ui,sans-serif;color:#1C1917;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8E0B20}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box;position:relative}
+.h{font-family:'Space Grotesk Variable','Space Grotesk','Inter Variable',Inter,sans-serif;letter-spacing:-0.02em;margin:0}.zh{font-family:'Noto Serif TC',serif}
+.eb{font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#C8102E;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(200,16,46,.6)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border-radius:20px;padding:28px;background:#FFFFFF;box-sizing:border-box;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(120,20,30,.35)}
+.nav a{color:#44403C;text-decoration:none;font-size:15px}.nav a:hover{color:#C8102E}
+.tab{background:none;border:0;cursor:pointer;font:inherit;padding:4px 0;min-width:44px;min-height:44px}.scr{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes drift{from{translate:0 0}to{translate:18px -22px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.dm{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+@keyframes fing{0%,10%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}15%,18%{opacity:.5;transform:translate(-50%,-50%) scale(1)}20%{opacity:.5;transform:translate(-50%,-50%) scale(.8)}25%,100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+@keyframes rip{0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:.9}32%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+@keyframes selm{0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}23%,86%{opacity:1;transform:translate(-50%,-50%) scale(1)}90%,100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes card{0%,21%{opacity:0;transform:translateY(20px)}24%,86%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes rv{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:900px){.g2,.g4{grid-template-columns:repeat(1,minmax(0,1fr))}.hero{flex-direction:column}.navl{display:none!important}.big{font-size:44px!important}.sec{padding:72px 0!important}.capas{display:none!important}}
+
+/* Keyboard focus (accessibility addition; not in the design) */
+:focus-visible{outline:2px solid #C8102E;outline-offset:2px}
+.on-dark :focus-visible{outline-color:#FFFFFF}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

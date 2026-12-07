@@ -1,0 +1,128 @@
+/**
+ * Shape of the landing page copy. One object per language (es.ts, en.ts) must satisfy it,
+ * so a missing or extra English key fails `npm run check`.
+ * See specs/001-landing-page/data-model.md.
+ */
+
+export type Lang = 'es' | 'en';
+export type PhoneTabKey = 'inicio' | 'manual' | 'atlas' | 'practica' | 'repaso';
+export type AtlasView = 'liso' | 'rx' | 'org';
+export type AtlasBody = 'f' | 'm';
+export type IconName = 'yin' | 'script' | 'target' | 'needle' | 'brain';
+
+type Four<T> = readonly [T, T, T, T];
+type Tuple<T, N extends number, R extends readonly T[] = []> = R['length'] extends N
+  ? R
+  : Tuple<T, N, readonly [...R, T]>;
+
+export interface NavItem {
+  label: string;
+  /** In-page anchor, e.g. "#atlas". */
+  href: string;
+}
+
+/** A floating word in the hero background. Words are never rotated. */
+export interface BgWord {
+  zh: string;
+  name: string;
+  x: string;
+  y: string;
+  alpha: string;
+  size: string;
+  dur: string;
+  delay: string;
+}
+
+export interface PhoneTab {
+  key: PhoneTabKey;
+  /** Accessible name of the tab button. */
+  label: string;
+  /** Text alternative of the screenshot. */
+  alt: string;
+}
+
+export interface Feature {
+  name: string;
+  zh: string;
+  icon: IconName;
+  text: string;
+}
+
+export interface Area {
+  name: string;
+  zh: string;
+  text: string;
+}
+
+export interface Audience {
+  name: string;
+  text: string;
+}
+
+export interface Step {
+  n: string;
+  name: string;
+  text: string;
+}
+
+export interface Partner {
+  name: string;
+  logo: 'iamtc' | 'fundacion';
+  logoAlt: string;
+}
+
+export interface PartnerCard extends Partner {
+  placeholder: string;
+}
+
+export interface LandingContent {
+  lang: Lang;
+  meta: { title: string; description: string };
+  nav: readonly [NavItem, NavItem, NavItem, NavItem, NavItem, NavItem];
+  header: { brand: string; navLabel: string; cta: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    checks: readonly [string, string];
+    primaryCta: string;
+    secondaryCta: string;
+    hint: string;
+    tabsLabel: string;
+  };
+  bgWords: Tuple<BgWord, 18>;
+  phoneTabs: readonly [PhoneTab, PhoneTab, PhoneTab, PhoneTab, PhoneTab];
+  atlas: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    viewLabel: string;
+    bodyLabel: string;
+    views: readonly [{ key: 'liso'; name: string }, { key: 'rx'; name: string }, { key: 'org'; name: string }];
+    bodies: readonly [{ key: 'f'; name: string }, { key: 'm'; name: string }];
+    screenAlt: (view: AtlasView, body: AtlasBody) => string;
+  };
+  aval: { label: string; partners: readonly [Partner, Partner] };
+  app: { eyebrow: string; title: string; subtitle: string; features: Four<Feature> };
+  contenido: { eyebrow: string; title: string; subtitle: string; areas: Four<Area> };
+  paraQuien: { eyebrow: string; title: string; audiences: Four<Audience> };
+  metodo: { eyebrow: string; titleLines: readonly [string, string]; steps: Four<Step> };
+  instituciones: {
+    eyebrow: string;
+    titleLines: readonly [string, string];
+    text: string;
+    cta: string;
+    benefits: Four<string>;
+  };
+  nosotros: {
+    eyebrow: string;
+    logoAlt: string;
+    tagline: string;
+    paragraphs: readonly [string, string];
+    allianceTitle: string;
+    allianceText: string;
+    partners: readonly [PartnerCard, PartnerCard];
+  };
+  contacto: { title: string; text: string; appStore: string; googlePlay: string; email: string };
+  footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };
+}

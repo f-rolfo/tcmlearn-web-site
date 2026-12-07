@@ -1,0 +1,89 @@
+---
+/** Endorsement row ("Avalado por") with both partner institutions. */
+import type { LandingContent } from '../../i18n/types';
+import { PARTNER_LOGOS } from '../../i18n/images';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+const [first, second] = t.aval.partners;
+const logoSize = { iamtc: { w: 56, h: 56 }, fundacion: { w: 60, h: 56 } } as const;
+---
+
+<section class="aval-sec" aria-label={t.aval.label}>
+  <div class="wrap rv row">
+    <span class="label">{t.aval.label}</span>
+    <div class="partner">
+      <img src={PARTNER_LOGOS[first.logo].src} width={logoSize[first.logo].w} height={logoSize[first.logo].h} alt={first.logoAlt} loading="lazy" decoding="async" />
+      <span class="name">{first.name}</span>
+    </div>
+    <span class="divider" aria-hidden="true"></span>
+    <div class="partner">
+      <img src={PARTNER_LOGOS[second.logo].src} width={logoSize[second.logo].w} height={logoSize[second.logo].h} alt={second.logoAlt} loading="lazy" decoding="async" />
+      <span class="name">{second.name}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .aval-sec {
+    padding: 24px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #f3dada;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #78716c;
+    white-space: nowrap;
+  }
+  .partner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .partner img {
+    object-fit: contain;
+  }
+  .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #44403c;
+    white-space: nowrap;
+  }
+  .divider {
+    width: 1px;
+    height: 36px;
+    background: #e7e5e4;
+  }
+  /* Narrow phones: a full name is wider than the screen, so let it wrap between words
+     (departure from the design, which only covers wider screens). */
+  @media (max-width: 560px) {
+    .row {
+      gap: 16px 32px;
+    }
+    .partner {
+      max-width: 100%;
+    }
+    .name {
+      white-space: normal;
+    }
+    .partner img {
+      flex: none;
+    }
+    .divider {
+      display: none;
+    }
+  }
+</style>

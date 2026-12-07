@@ -1,0 +1,30 @@
+{
+  "name": "tcmlearn-web-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/subset-noto.mjs && astro dev",
+    "build": "node scripts/subset-noto.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "legal:sync": "node scripts/sync-legal.mjs",
+    "fonts": "node scripts/subset-noto.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/noto-serif-tc": "^5.3.2",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "harfbuzzjs": "^1.6.4",
+    "subset-font": "^2.10.0",
+    "typescript": "^6.0.3"
+  }
+}

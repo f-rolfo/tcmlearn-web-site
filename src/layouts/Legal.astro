@@ -1,0 +1,32 @@
+---
+/**
+ * Layout for the legal documents (Privacy, Terms, Credits) in either language:
+ * site header and footer around a readable prose column.
+ */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { es } from '../i18n/es';
+import { en } from '../i18n/en';
+import type { Lang } from '../i18n/types';
+import '../styles/legal.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  path: string;
+}
+
+const { lang, title, path } = Astro.props;
+const t = lang === 'es' ? es : en;
+---
+
+<Base lang={lang} title={title.includes('TCM Learn') ? title : `${title} | TCM Learn`} path={path}>
+  <Header t={t} onLanding={false} />
+  <main class="legal-main">
+    <article class="wrap legal-prose">
+      <slot />
+    </article>
+  </main>
+  <Footer t={t} lang={lang} path={path} />
+</Base>

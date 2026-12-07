@@ -1,0 +1,72 @@
+---
+/** 03 — Para quién (#para-quien): four audience cards with a red top border. */
+import type { LandingContent } from '../../i18n/types';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="para-quien" class="sec pq-sec">
+  <div class="wrap stack">
+    <div class="rv intro">
+      <p class="eb">{t.paraQuien.eyebrow}</p>
+      <h2 class="h">{t.paraQuien.title}</h2>
+    </div>
+    <div class="g4">
+      {
+        t.paraQuien.audiences.map((u) => (
+          <div class="card rv audience">
+            <h3 class="h">{u.name}</h3>
+            <p>{u.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pq-sec {
+    padding: 112px 0;
+    background: #ffffff;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+  }
+  h2 {
+    font-size: 48px;
+    line-height: 1.08;
+    font-weight: 700;
+  }
+  .audience {
+    border-top: 4px solid #e11d48;
+    box-shadow:
+      0 1px 0 #f5f5f4,
+      0 10px 30px -20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #e11d48;
+  }
+  .audience p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #57534e;
+  }
+</style>

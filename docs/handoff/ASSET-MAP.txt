@@ -1,0 +1,15 @@
+/_blob/3b69d8c94263dd69b5a31d67667447b6 -> phone-inicio.webp
+/_blob/320df54ba4bea1a398546c4b4ec4d1a1 -> phone-manual.webp
+/_blob/69ade113ebddd6379ca184e55bc1504a -> phone-atlas.webp
+/_blob/2a46d536d9726c0fba9b871959362faa -> phone-practica.webp
+/_blob/2d4fc7e244de6668afcf656ab7b410ec -> phone-repaso.webp
+/_blob/6aacdc92aeec33c7a99a32b74460d7a4 -> phone-atlas-liso-m.webp
+/_blob/ab3960fa6cd65f8a0fbd01d6201e93df -> phone-atlas-liso-f.webp
+/_blob/b0b6ffeb19def6ad58ea1e9fbcb8ca32 -> phone-atlas-xray-m.webp
+/_blob/02f16369bf481a4bcbab3341a56ca430 -> phone-atlas-xray-f.webp
+/_blob/f359a7dd2a4e99f6897eed2a6ad33608 -> phone-atlas-organs-m.webp
+/_blob/eb1b8283f0f9bd8c2256ecc2446d6d55 -> phone-atlas-organs-f.webp
+/_blob/48e4237758a4e71d98615e25425c8491 -> phone-sheet-vc17.webp
+/_blob/b3b7a68b8825f3cf61fcaebabda38a3f -> logo-iamtc.webp
+/_blob/fc5e66556caa22f69f4bd111c38e7782 -> logo-fundacion.webp
+/_blob/9eb35b84cd6bead42638989a43e0d9ea -> maindscode-logo-horizontal.svg

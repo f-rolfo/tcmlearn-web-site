@@ -98,6 +98,9 @@ working MaindsCode setup the hosting spec was copied from (`netlify.toml`, `astr
   emulating Netlify, and the preview is the real thing.
 - **Alternatives**: decide now without evidence; add explicit redirect rules (they are not
   needed if the format serves both).
+- **Result (2026-12-07, Deploy Preview of #1)**: with `directory`, Netlify answered `/terminos`
+  (and every slash-less page) with `301` to `/terminos/`. Switched to `build.format: 'preserve'`;
+  local checks re-run (flags, analytics, 404, footer, feature 001's 51): all pass.
 
 ## R8. 404 page
 

@@ -7,7 +7,9 @@ export default defineConfig({
   site: 'https://www.tcmlearn.com',
   output: 'static',
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // 'preserve' builds /terminos as terminos.html so Netlify serves it without a redirect to
+  // /terminos/ (specs/002-netlify-hosting/research.md R7).
+  build: { format: 'preserve' },
   // Build-time flags, set per Netlify context in netlify.toml (specs/002-netlify-hosting).
   env: {
     schema: {

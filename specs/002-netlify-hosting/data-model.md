@@ -48,7 +48,8 @@ Sitemap entry: `loc` = `https://www.tcmlearn.com` + path; alternates = `alternat
 | Google Play button | `contact` | `google_play_click` | same |
 
 Validation: every rendered instance carries all three attributes (SC-004); 4 instances per
-landing page, plus the footer link on each legal page (location `footer`).
+landing page, plus the footer link on every other page (legal pages, chooser, 404; location
+`footer`).
 
 ## DNS record plan (Cloudflare, `tcmlearn.com`)
 

@@ -1,13 +1,17 @@
 ---
-/** Thin site footer from the design, with legal links and the ES · EN language switch. */
+/**
+ * Thin site footer from the design, with legal links and the ES · EN language switch.
+ * Shown on every page (owner decision, 2026-12-07); on pages without a counterpart (the
+ * chooser and the 404 page) the switch goes to the other language's landing page.
+ */
 import type { Lang, LandingContent } from '../i18n/types';
-import { counterpart, legalPath, otherLang } from '../i18n/routes';
+import { counterpart, landingPath, legalPath, otherLang } from '../i18n/routes';
 
 interface Props {
   t: LandingContent;
   lang: Lang;
   /** Public path of the current page, used to find its other-language version. */
-  path: string;
+  path?: string;
 }
 
 const { t, lang, path } = Astro.props;
@@ -27,7 +31,7 @@ const target = otherLang(lang);
         data-umami-event-lang={lang}>{t.footer.support}</a
       >
       <a
-        href={counterpart(path)}
+        href={path !== undefined ? counterpart(path) : landingPath(target)}
         hreflang={target}
         data-lang-switch={target}
       >

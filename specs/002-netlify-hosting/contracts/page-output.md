@@ -56,4 +56,12 @@ Served in every build (pre-launch pages are kept out of the index by the meta ta
 - Content: brand mark linking to `/es/`; `<h1>` "Página no encontrada" with one Spanish line and
   a link "Ir al inicio" → `/es/`; an English block (`lang="en"`) with heading "Page not found",
   one line and a link "Go to the home page" → `/en/`.
-- Uses the site's fonts, colors and focus styles; no scripts. Copy is new and pending owner review.
+- Uses the site's fonts, colors and focus styles. Copy is new and pending owner review.
+- Has the site footer (owner decision 2026-12-07: the footer is on every page); its language
+  switch goes to `/en/`.
+
+## Footer on every page
+
+Every built page, including the chooser `/` and `404.html`, ends with the site footer. On pages
+shorter than the window the footer sits at the bottom edge of the window (`.page-fill`). Pages
+without a counterpart (chooser, 404) link the switch to the other language's landing page.

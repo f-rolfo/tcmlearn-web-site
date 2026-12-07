@@ -6,12 +6,14 @@
  */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { es } from '../i18n/es';
 import { en } from '../i18n/en';
 import { landingPath } from '../i18n/routes';
 ---
 
 <Base lang="es" title={es.notFound.title} analytics={false}>
+  <div class="page-fill">
   <Header t={es} onLanding={false} />
   <main class="nf">
     <span class="zh nf-mark" aria-hidden="true">氣</span>
@@ -26,11 +28,12 @@ import { landingPath } from '../i18n/routes';
       <a class="btn dark" href={landingPath('en')} hreflang="en">{en.notFound.homeLink}</a>
     </section>
   </main>
+  <Footer t={es} lang="es" />
+  </div>
 </Base>
 
 <style>
   .nf {
-    min-height: 70vh;
     display: flex;
     flex-direction: column;
     align-items: center;

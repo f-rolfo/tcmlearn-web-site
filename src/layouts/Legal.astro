@@ -22,11 +22,13 @@ const t = lang === 'es' ? es : en;
 ---
 
 <Base lang={lang} title={title.includes('TCM Learn') ? title : `${title} | TCM Learn`} path={path}>
-  <Header t={t} onLanding={false} />
-  <main class="legal-main">
-    <article class="wrap legal-prose">
-      <slot />
-    </article>
-  </main>
-  <Footer t={t} lang={lang} path={path} />
+  <div class="page-fill">
+    <Header t={t} onLanding={false} />
+    <main class="legal-main">
+      <article class="wrap legal-prose">
+        <slot />
+      </article>
+    </main>
+    <Footer t={t} lang={lang} path={path} />
+  </div>
 </Base>

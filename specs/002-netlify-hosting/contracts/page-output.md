@@ -62,6 +62,8 @@ Served in every build (pre-launch pages are kept out of the index by the meta ta
 
 ## Footer on every page
 
-Every built page, including the chooser `/` and `404.html`, ends with the site footer. On pages
-shorter than the window the footer sits at the bottom edge of the window (`.page-fill`). Pages
+Every built page, including the chooser `/` and `404.html`, ends with the site footer, and the
+footer is always on screen: it sticks to the bottom of the window while scrolling
+(`position: sticky; bottom: 0`) and takes its normal place at the end, so it never covers the
+last content. On pages shorter than the window it sits at the bottom edge (`.page-fill`). Pages
 without a counterpart (chooser, 404) link the switch to the other language's landing page.

@@ -1,0 +1,95 @@
+---
+/**
+ * Thin site footer from the design, with legal links and the ES · EN language switch.
+ * Shown on every page (owner decision, 2026-12-07); on pages without a counterpart (the
+ * chooser and the 404 page) the switch goes to the other language's landing page.
+ */
+import type { Lang, LandingContent } from '../i18n/types';
+import { counterpart, landingPath, legalPath, otherLang } from '../i18n/routes';
+
+interface Props {
+  t: LandingContent;
+  lang: Lang;
+  /** Public path of the current page, used to find its other-language version. */
+  path?: string;
+}
+
+const { t, lang, path } = Astro.props;
+const target = otherLang(lang);
+---
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <span class="footer-brand"><span class="zh footer-mark" aria-hidden="true">氣</span>{t.footer.copyright}</span>
+    <div class="footer-links">
+      <a href={legalPath(lang, 'privacidad')}>{t.footer.privacy}</a>
+      <a href={legalPath(lang, 'terminos')}>{t.footer.terms}</a>
+      <a
+        href="mailto:support@tcmlearn.com"
+        data-umami-event="contact_email_click"
+        data-umami-event-location="footer"
+        data-umami-event-lang={lang}>{t.footer.support}</a
+      >
+      <a
+        href={path !== undefined ? counterpart(path) : landingPath(target)}
+        hreflang={target}
+        data-lang-switch={target}
+      >
+        <span class:list={['lang', { current: lang === 'es' }]}>ES</span> · <span
+          class:list={['lang', { current: lang === 'en' }]}>EN</span
+        ><span class="sr-only">{t.footer.langSwitchLabel}</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import '../scripts/lang-switch';
+</script>
+
+<style>
+  /* Always on screen (owner decision, 2026-12-07): sticks to the bottom of the window while
+     scrolling and takes its normal place at the end of the page, so it never covers the last
+     content. */
+  .site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: #16070b;
+    padding: 14px 0;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #a8a29e;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-mark {
+    color: #e0473b;
+    font-size: 16px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: #d6d3d1;
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: #ffffff;
+  }
+  .lang.current {
+    color: #ffffff;
+    font-weight: 600;
+  }
+</style>

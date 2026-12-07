@@ -1,0 +1,89 @@
+---
+/** 05 — Instituciones (#instituciones): pitch, demo button and four benefit rows. */
+import type { LandingContent } from '../../i18n/types';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="instituciones" class="sec inst-sec on-dark">
+  <div class="wrap g2 grid">
+    <div class="rv intro">
+      <p class="eb">{t.instituciones.eyebrow}</p>
+      <h2 class="h">{t.instituciones.titleLines[0]}<br />{t.instituciones.titleLines[1]}</h2>
+      <p class="text">{t.instituciones.text}</p>
+      <div><a class="btn cta" href="#contacto">{t.instituciones.cta}</a></div>
+    </div>
+    <ul class="list">
+      {
+        t.instituciones.benefits.map((item) => (
+          <li class="rv benefit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5l10 -10" />
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .inst-sec {
+    position: relative;
+    padding: 112px 0;
+    background: linear-gradient(135deg, #9f1239, #6b0f1f 60%, #3b0a14);
+    color: #fafaf9;
+  }
+  .grid {
+    align-items: center;
+    gap: 64px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .eb {
+    color: #ffffff;
+  }
+  h2 {
+    font-size: 48px;
+    line-height: 1.08;
+    font-weight: 700;
+  }
+  .text {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ffffff;
+  }
+  .cta {
+    background: #ffffff;
+    color: #9f1239;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .benefit {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .benefit span {
+    font-size: 16px;
+  }
+</style>

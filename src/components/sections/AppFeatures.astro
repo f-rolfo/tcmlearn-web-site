@@ -1,0 +1,105 @@
+---
+/** 01 — La app (#app): four feature cards, all in the Manual red. */
+import type { LandingContent } from '../../i18n/types';
+import { ICONS } from '../../i18n/icons';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="app" class="sec app-sec">
+  <div class="wrap stack">
+    <div class="rv intro">
+      <p class="eb">{t.app.eyebrow}</p>
+      <h2 class="h">{t.app.title}</h2>
+      <p class="sub">{t.app.subtitle}</p>
+    </div>
+    <div class="g2">
+      {
+        t.app.features.map((f) => (
+          <div class="card rv feature">
+            <div class="feature-top">
+              <span class="icon-tile">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={ICONS[f.icon]} />
+                </svg>
+              </span>
+              <span class="zh feature-zh" aria-hidden="true">{f.zh}</span>
+            </div>
+            <h3 class="h">{f.name}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .app-sec {
+    padding: 112px 0;
+    background: #ffffff;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+  }
+  h2 {
+    font-size: 48px;
+    line-height: 1.08;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #57534e;
+  }
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+  }
+  .feature-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .icon-tile {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e11d48;
+  }
+  .feature-zh {
+    font-size: 40px;
+    font-weight: 900;
+    color: #e11d48;
+    opacity: 0.25;
+  }
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #44403c;
+  }
+</style>

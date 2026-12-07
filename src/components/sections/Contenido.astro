@@ -1,0 +1,109 @@
+---
+/** 02 — Contenido (#contenido): four disciplines on the burgundy background. */
+import type { LandingContent } from '../../i18n/types';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="contenido" class="sec contenido-sec on-dark">
+  <div class="wrap g2 grid">
+    <div class="rv intro">
+      <p class="eb">{t.contenido.eyebrow}</p>
+      <h2 class="h">{t.contenido.title}</h2>
+      <p class="sub">{t.contenido.subtitle}</p>
+    </div>
+    <div class="list">
+      {
+        t.contenido.areas.map((a) => (
+          <div class="card rv area">
+            <span class="zh area-zh" lang="zh-Hant">{a.zh}</span>
+            <div class="area-text">
+              <span class="h area-name">{a.name}</span>
+              <span class="area-desc">{a.text}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contenido-sec {
+    padding: 112px 0;
+    background: linear-gradient(150deg, #9e1b24 0%, #86141e 50%, #5e0b14 100%);
+    color: #ffffff;
+  }
+  .grid {
+    align-items: center;
+    gap: 64px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .eb {
+    color: #ffffff;
+    opacity: 0.85;
+  }
+  h2 {
+    font-size: 48px;
+    line-height: 1.08;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .sub {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ffffff;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .area {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 24px;
+  }
+  .area-zh {
+    font-size: 26px;
+    line-height: 1;
+    font-weight: 600;
+    color: #ffffff;
+    background: #c8352b;
+    border-radius: 14px;
+    width: 72px;
+    height: 64px;
+    flex: 0 0 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .area-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 64px;
+  }
+  .area-name {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1c1917;
+  }
+  .area-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #57534e;
+  }
+</style>

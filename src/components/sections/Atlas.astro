@@ -1,0 +1,61 @@
+---
+/** Atlas 3D section (#atlas): copy and controls on the left, the atlas phone on the right. */
+import type { LandingContent } from '../../i18n/types';
+import AtlasControls from '../AtlasControls.astro';
+import AtlasPhone from '../AtlasPhone.astro';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="atlas" class="sec atlas-sec on-dark">
+  <div class="wrap g2 atlas-grid">
+    <div class="rv atlas-copy">
+      <p class="eb">{t.atlas.eyebrow}</p>
+      <h2 class="h big">{t.atlas.title}</h2>
+      <p class="atlas-text">{t.atlas.text}</p>
+      <AtlasControls t={t} />
+    </div>
+    <div class="rv atlas-phone-col">
+      <AtlasPhone t={t} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .atlas-sec {
+    padding: 112px 0;
+    background: linear-gradient(180deg, #1c0a0f, #2a0d15);
+    color: #fafaf9;
+  }
+  .atlas-grid {
+    align-items: center;
+    gap: 64px;
+  }
+  .atlas-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .eb {
+    color: #fb7185;
+  }
+  h2 {
+    font-size: 56px;
+    line-height: 1.04;
+    font-weight: 700;
+  }
+  .atlas-text {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #d6d3d1;
+  }
+  .atlas-phone-col {
+    display: flex;
+    justify-content: center;
+  }
+</style>

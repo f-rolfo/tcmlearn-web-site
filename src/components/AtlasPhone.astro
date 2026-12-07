@@ -1,0 +1,131 @@
+---
+/**
+ * Atlas phone: six real atlas screens (view × body) and the point-tap demo overlay.
+ * State lives in data-mode / data-sex on the root; src/scripts/atlas-phone.ts drives it
+ * from the controls in AtlasControls.astro. Without JavaScript it shows Liso / Masculino.
+ * Contract: specs/001-landing-page/contracts/interactions.md.
+ */
+import type { AtlasBody, AtlasView, LandingContent } from '../i18n/types';
+import { ATLAS_SCREENS, SHEET_VC17 } from '../i18n/images';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+const shots = (Object.keys(ATLAS_SCREENS) as `${AtlasView}-${AtlasBody}`[]).map((key) => {
+  const [view, body] = key.split('-') as [AtlasView, AtlasBody];
+  return { key, img: ATLAS_SCREENS[key], alt: t.atlas.screenAlt(view, body) };
+});
+---
+
+<div class="atlas-phone" data-atlas-phone data-mode="liso" data-sex="m">
+  {
+    shots.map((shot) => (
+      <img
+        src={shot.img.src}
+        width={shot.img.width}
+        height={shot.img.height}
+        alt={shot.alt}
+        data-shot={shot.key}
+        loading="lazy"
+        decoding="async"
+      />
+    ))
+  }
+  <div class="demo run" data-demo aria-hidden="true">
+    <span class="dm finger"></span>
+    <span class="dm ripple"></span>
+    <span class="dm ring"></span>
+    <img
+      class="sheet"
+      src={SHEET_VC17.src}
+      width={SHEET_VC17.width}
+      height={SHEET_VC17.height}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  .atlas-phone {
+    position: relative;
+    width: 360px;
+    max-width: 100%;
+    aspect-ratio: 644 / 1324;
+    filter: drop-shadow(0 50px 60px rgba(0, 0, 0, 0.55));
+  }
+  [data-shot] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  [data-mode='liso'][data-sex='m'] [data-shot='liso-m'],
+  [data-mode='liso'][data-sex='f'] [data-shot='liso-f'],
+  [data-mode='rx'][data-sex='m'] [data-shot='rx-m'],
+  [data-mode='rx'][data-sex='f'] [data-shot='rx-f'],
+  [data-mode='org'][data-sex='m'] [data-shot='org-m'],
+  [data-mode='org'][data-sex='f'] [data-shot='org-f'] {
+    opacity: 1;
+  }
+
+  /* Point-tap demo: only in the Liso view. Keyframes fing/rip/selm/card are in global.css. */
+  .demo {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --demo-x: 50%;
+    --demo-y: 34.7%;
+  }
+  [data-sex='f'] .demo {
+    --demo-y: 35.2%;
+  }
+  [data-mode='liso'] .demo {
+    display: block;
+  }
+  .demo .dm {
+    left: var(--demo-x);
+    top: var(--demo-y);
+  }
+  .demo:not(.run) .dm,
+  .demo:not(.run) .sheet {
+    animation-name: none;
+  }
+  .finger {
+    width: 40px;
+    height: 40px;
+    background: rgba(31, 26, 21, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    animation-name: fing;
+  }
+  .ripple {
+    width: 26px;
+    height: 26px;
+    border: 2px solid #c8352b;
+    animation-name: rip;
+  }
+  .ring {
+    width: 15px;
+    height: 15px;
+    border: 2.5px solid #c8352b;
+    background: rgba(200, 53, 43, 0.18);
+    animation-name: selm;
+  }
+  .sheet {
+    position: absolute;
+    left: 6.83%;
+    top: 54.5%;
+    width: 85.7%;
+    height: auto;
+    border-radius: 6%;
+    box-shadow: 0 12px 32px rgba(40, 25, 10, 0.28);
+    opacity: 0;
+    animation: card 7s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+</style>

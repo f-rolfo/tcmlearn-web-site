@@ -1,0 +1,20 @@
+---
+/** English legal pages: /en/terms, /en/privacy, /en/credits. */
+import { getEntry, render } from 'astro:content';
+import Legal from '../../layouts/Legal.astro';
+import { LEGAL_KEYS, legalPath, legalSlug, type LegalKey } from '../../i18n/routes';
+
+export function getStaticPaths() {
+  return LEGAL_KEYS.map((key) => ({ params: { legal: legalSlug('en', key) }, props: { key } }));
+}
+
+const { key } = Astro.props as { key: LegalKey };
+const entry = await getEntry('legal', `en/${key}`);
+if (!entry) throw new Error(`Missing legal text en/${key}; run npm run legal:sync`);
+const { Content, headings } = await render(entry);
+const title = headings.find((h) => h.depth === 1)?.text ?? key;
+---
+
+<Legal lang="en" title={title} path={legalPath('en', key)}>
+  <Content />
+</Legal>

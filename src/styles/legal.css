@@ -1,0 +1,68 @@
+/* Prose styles for the legal documents (rendered Markdown). */
+.legal-main {
+  background: #ffffff;
+  padding: 64px 0 96px;
+}
+.legal-prose {
+  max-width: 784px; /* 720 px of text plus the 32 px side padding */
+  color: #292524;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.legal-prose h1,
+.legal-prose h2,
+.legal-prose h3 {
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', Inter, sans-serif;
+  letter-spacing: -0.02em;
+  color: #1c1917;
+  line-height: 1.2;
+}
+.legal-prose h1 {
+  font-size: 40px;
+  margin: 0 0 16px;
+}
+.legal-prose h2 {
+  font-size: 26px;
+  margin: 48px 0 12px;
+}
+.legal-prose h3 {
+  font-size: 20px;
+  margin: 32px 0 8px;
+}
+.legal-prose p,
+.legal-prose ul,
+.legal-prose ol {
+  margin: 0 0 16px;
+}
+.legal-prose li + li {
+  margin-top: 6px;
+}
+.legal-prose a {
+  color: #c8102e;
+  overflow-wrap: anywhere;
+}
+.legal-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 16px;
+  font-size: 15px;
+  display: block;
+  overflow-x: auto;
+}
+.legal-prose th,
+.legal-prose td {
+  border: 1px solid #e7e5e4;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.legal-prose hr {
+  border: 0;
+  border-top: 1px solid #f3dada;
+  margin: 40px 0;
+}
+@media (max-width: 900px) {
+  .legal-prose h1 {
+    font-size: 32px;
+  }
+}

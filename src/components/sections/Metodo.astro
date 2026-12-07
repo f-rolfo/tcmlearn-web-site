@@ -1,0 +1,79 @@
+---
+/** 04 — Método (#metodo): four numbered steps on the dark background. */
+import type { LandingContent } from '../../i18n/types';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="metodo" class="sec metodo-sec on-dark">
+  <div class="wrap stack">
+    <div class="rv intro">
+      <p class="eb">{t.metodo.eyebrow}</p>
+      <h2 class="h">{t.metodo.titleLines[0]}<br />{t.metodo.titleLines[1]}</h2>
+    </div>
+    <div class="g4">
+      {
+        t.metodo.steps.map((s) => (
+          <div class="card rv step">
+            <span class="h step-n">/{s.n}</span>
+            <h3 class="h">{s.name}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .metodo-sec {
+    padding: 112px 0;
+    background: linear-gradient(180deg, #1c0a0f, #2a0d15);
+    color: #fafaf9;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+  }
+  .eb {
+    color: #ffffff;
+  }
+  h2 {
+    font-size: 48px;
+    line-height: 1.08;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .step-n {
+    font-size: 44px;
+    font-weight: 700;
+    color: #c8352b;
+  }
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1c1917;
+  }
+  .step p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #57534e;
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+/** Contacto (#contacto, with the #descargar anchor on the 氣 mark). */
+import type { LandingContent } from '../../i18n/types';
+
+interface Props {
+  t: LandingContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="contacto" class="sec contacto-sec">
+  <div class="wrap rv inner">
+    <span id="descargar" class="zh qi" aria-hidden="true">氣</span>
+    <h2 class="h big">{t.contacto.title}</h2>
+    <p>{t.contacto.text}</p>
+    <div class="ctas">
+      <a
+        class="btn dark"
+        href="#descargar"
+        data-umami-event="app_store_click"
+        data-umami-event-location="contact"
+        data-umami-event-lang={t.lang}>{t.contacto.appStore}</a
+      >
+      <a
+        class="btn dark"
+        href="#descargar"
+        data-umami-event="google_play_click"
+        data-umami-event-location="contact"
+        data-umami-event-lang={t.lang}>{t.contacto.googlePlay}</a
+      >
+      <a
+        class="btn red"
+        href={`mailto:${t.contacto.email}`}
+        data-umami-event="contact_email_click"
+        data-umami-event-location="contact"
+        data-umami-event-lang={t.lang}>{t.contacto.email}</a
+      >
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto-sec {
+    position: relative;
+    padding: 128px 0;
+    background: linear-gradient(160deg, #fff1f2 0%, #fff7ed 55%, #ecfdf5 100%);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+  .qi {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1;
+    color: #c8352b;
+    animation: bob 6s ease-in-out infinite;
+  }
+  h2 {
+    font-size: 56px;
+    line-height: 1.05;
+    font-weight: 700;
+    max-width: 760px;
+  }
+  p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #1c1917;
+    max-width: 560px;
+  }
+  .ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dark {
+    background: #1c1917;
+    color: #ffffff;
+  }
+  .red {
+    background: #c8102e;
+    color: #ffffff;
+  }
+</style>

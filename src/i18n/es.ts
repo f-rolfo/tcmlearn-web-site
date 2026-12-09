@@ -205,8 +205,6 @@ export const es: LandingContent = {
   contacto: {
     title: 'Empezá a estudiar hoy.',
     text: 'Disponible próximamente en App Store y Google Play. ¿Sos docente o representás a una institución? Escribinos.',
-    appStore: 'App Store — [LINK]',
-    googlePlay: 'Google Play — [LINK]',
     email: 'support@tcmlearn.com',
   },
   footer: {

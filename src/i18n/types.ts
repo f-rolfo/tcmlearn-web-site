@@ -130,7 +130,7 @@ export interface LandingContent {
     allianceText: string;
     partners: readonly [PartnerCard, PartnerCard];
   };
-  contacto: { title: string; text: string; appStore: string; googlePlay: string; email: string };
+  contacto: { title: string; text: string; email: string };
   footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };
   notFound: NotFoundContent;
 }

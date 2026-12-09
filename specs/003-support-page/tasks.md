@@ -80,7 +80,7 @@ Commit, push and merge only when the owner asks.
 - [X] T020 [P] Update `README.md`: list `/soporte` and `/en/support` with the other pages, and `src/i18n/support.ts` in "Where things live"
 - [X] T021 Regression (quickstart 7): rebuild; feature 002 flag checks (default: noindex on all 12 pages, no Umami; launched test build: Umami on the 10 content pages incl. support, not on `/` or 404); feature 001-style browser checks adjusted for 4 hero tabs (chooser, atlas tour, reduced motion, no third-party requests, axe on landing/legal/support/404, no horizontal scroll at 320 px)
 - [X] T022 Add a "Results" section to [quickstart.md](quickstart.md) and mark completed tasks `[X]`; list owner follow-ups: test email, institutions' written permission, App Store Connect Support URL, new app screenshots without the Práctica tab
-- [ ] T023 When the owner asks: commit on `003-support-page`, push, open a pull request to `main` (body: summary, spec link, checks, owner follow-ups, attribution line), then run quickstart 8 on its Deploy Preview (`/soporte` and `/en/support` 200 without redirect; `/soporte/` one redirect)
+- [X] T023 When the owner asks: commit on `003-support-page`, push, open a pull request to `main` (body: summary, spec link, checks, owner follow-ups, attribution line), then run quickstart 8 on its Deploy Preview (`/soporte` and `/en/support` 200 without redirect; `/soporte/` one redirect)
 
 ---
 

@@ -43,7 +43,7 @@ Contract: [contracts/support-page.md](contracts/support-page.md).
 | 5 | Sitemap 10 URLs with the `/soporte` ↔ `/en/support` alternates |
 | 6 | No "video" on either landing page (text or meta); no `[LINK]`/"a completar"/"text to come" in `dist`; hero button wraps to two lines at 320 px; 4 hero tabs in columns 1, 2, 3, 5, each switches its screen |
 | 7 | Flags: default build noindex on 12/12, no Umami; launched test build Umami on the 10 content pages only. 11 pages × 2 widths: sticky footer visible, no errors, no third-party requests, axe clean; chooser picks the language; atlas buttons work with and without reduced motion |
-| 8 | Pending: Deploy Preview of the pull request |
+| 8 | Deploy Preview #4: `/soporte`, `/en/support` 200 without redirect (a request made before the deploy finished briefly returned a cached 404); `/soporte/` one 301 to `/soporte`; noindex; footer link and 10-URL sitemap |
 | 9 | Owner |
 
 Owner follow-ups before resubmitting to Apple: send a test email to `support@tcmlearn.com`;

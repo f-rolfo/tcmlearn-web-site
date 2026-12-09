@@ -51,8 +51,10 @@ records and does not conflict with these.
 1. In Umami Cloud, add a website with domain `www.tcmlearn.com` and copy its **website ID**.
 2. Check the current free-plan limits (monthly events, data retention) at umami.is/pricing.
 3. The ID goes into the `launch` pull request (section 4). The site sends Umami only:
-   - page views on the landing and legal pages (never on `/` or the 404 page);
-   - `contact_email_click` (support email, `location` = `contact` or `footer`).
+   - page views on the landing, legal and support pages (never on `/` or the 404 page);
+   - `contact_email_click` (support email, `location` = `contact` on the landing page or
+     `support` on `/soporte` and `/en/support`). The footer's "Soporte" link opens the support
+     page, so it shows up as a page view, not as an event.
    Every event also carries `lang` (`es` or `en`). The App Store and Google Play buttons were
    removed until their links exist; when they come back, tag them `app_store_click` and
    `google_play_click` (`location` = `contact`).
@@ -101,7 +103,8 @@ stay preview-only):
 - `https://www.tcmlearn.com/es/` and `/en/` have **no** `<meta name="robots">` tag and load
   `cloud.umami.is/script.js`.
 - `/terminos`, `/privacidad`, `/creditos` and `/en/terms`, `/en/privacy`, `/en/credits` open.
-- Click the support email once; a `contact_email_click` event appears in Umami.
+- `/soporte` and `/en/support` open. Click the support email once; a `contact_email_click`
+  event appears in Umami.
 - Send a test email to `support@tcmlearn.com`; it still arrives.
 - Google Search Console: add the property for `https://www.tcmlearn.com` and submit
   `https://www.tcmlearn.com/sitemap.xml`.

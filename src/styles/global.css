@@ -22,8 +22,12 @@ a{color:#C8102E}a:hover{color:#8E0B20}
 @keyframes rip{0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:.9}32%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
 @keyframes selm{0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}23%,86%{opacity:1;transform:translate(-50%,-50%) scale(1)}90%,100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @keyframes card{0%,21%{opacity:0;transform:translateY(20px)}24%,86%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(8px)}}
-@keyframes rv{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
-@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+/* Section reveal, "from the sides" (owner choice, 2026-12-09; src/scripts/reveal.ts). Only when the
+   head script set html.reveal (JavaScript on, motion not reduced); otherwise everything shows. */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html.reveal .rv:not(.in){opacity:0;transform:translate(var(--rv-x,0px),var(--rv-y,36px))}
+html.reveal .rv.in:not(.done){transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+@media print{html.reveal .rv{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media (max-width:900px){.g2,.g4{grid-template-columns:repeat(1,minmax(0,1fr))}.hero{flex-direction:column}.navl{display:none!important}.big{font-size:44px!important}.sec{padding:72px 0!important}.capas{display:none!important}}
 

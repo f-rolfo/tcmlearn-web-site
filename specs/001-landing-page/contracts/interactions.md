@@ -59,3 +59,15 @@ unchanged.
 - `@media (prefers-reduced-motion: reduce) { * { animation: none !important } }`.
 - No console errors with JavaScript enabled; with JavaScript disabled every link works and the
   phones show their initial states.
+
+## Section reveal (added 2026-12-09, owner choice "desde los costados")
+
+- Every `.rv` block on the landing page (section intros, cards, both phones, the endorsement
+  strip, the contact block) is hidden until it enters the screen, then fades in once over 0.8 s:
+  blocks on the left half slide in 70 px from the left, blocks on the right half from the right,
+  blocks wider than 70% of the screen rise 36 px. Blocks entering together follow each other by
+  80 ms. Code: `src/scripts/reveal.ts`, CSS in `src/styles/global.css`, head script in
+  `src/components/LandingPage.astro`.
+- Menu links scroll smoothly to their section.
+- Reduced motion, no JavaScript, or a reveal script that never runs (3 s safety): everything is
+  shown at once, no smooth scrolling. Legal, support, chooser and 404 pages have no reveal.

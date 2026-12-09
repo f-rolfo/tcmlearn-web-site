@@ -24,6 +24,18 @@ const { t, path } = Astro.props;
 ---
 
 <Base lang={t.lang} title={t.meta.title} description={t.meta.description} path={path}>
+  <!-- Hide the .rv blocks before first paint so they can be revealed (src/scripts/reveal.ts).
+       Skipped when motion is reduced; undone after 3 s if the reveal script never ran. -->
+  <script is:inline slot="head">
+    (function () {
+      var h = document.documentElement;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      h.classList.add('reveal');
+      setTimeout(function () {
+        if (!h.classList.contains('reveal-on')) h.classList.remove('reveal');
+      }, 3000);
+    })();
+  </script>
   <div class="page">
     <Header t={t} onLanding />
     <main>
@@ -41,6 +53,10 @@ const { t, path } = Astro.props;
     <Footer t={t} lang={t.lang} path={path} />
   </div>
 </Base>
+
+<script>
+  import '../scripts/reveal';
+</script>
 
 <style>
   .page {

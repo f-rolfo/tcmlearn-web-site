@@ -11,7 +11,7 @@ const modeLabel = { liso: 'Liso', rx: 'Rayos X', org: 'Órganos' } as const;
 const sexLabel = { m: 'masculino', f: 'femenino' } as const;
 
 const heroText =
-  'Manual, atlas 3D de puntos, videos de práctica y repaso inteligente. Todo lo que necesitás para estudiar MTC, en español y en tu bolsillo.';
+  'Manual, atlas 3D de puntos y repaso inteligente. Todo lo que necesitás para estudiar MTC, en español y en tu bolsillo.';
 
 export const es: LandingContent = {
   lang: 'es',
@@ -33,7 +33,7 @@ export const es: LandingContent = {
     title: 'El contenido más completo de MTC en un solo lugar.',
     text: heroText,
     checks: ['Hecho por profesionales de MTC', 'iOS, Android y web'],
-    primaryCta: 'Descargar la app',
+    primaryCta: 'Próximamente en App Store y Google Play',
     secondaryCta: 'Ver el atlas 3D',
     hint: 'Tocá las pestañas del celular para recorrer la app →',
     tabsLabel: 'Pestañas de la app',
@@ -62,7 +62,6 @@ export const es: LandingContent = {
     { key: 'inicio', label: 'Inicio', alt: 'Pantalla inicio de la app TCM Learn' },
     { key: 'manual', label: 'Manual', alt: 'Pantalla manual de la app TCM Learn' },
     { key: 'atlas', label: 'Atlas', alt: 'Pantalla atlas de la app TCM Learn' },
-    { key: 'practica', label: 'Práctica', alt: 'Pantalla practica de la app TCM Learn' },
     { key: 'repaso', label: 'Repaso', alt: 'Pantalla repaso de la app TCM Learn' },
   ],
   atlas: {
@@ -118,7 +117,7 @@ export const es: LandingContent = {
         name: 'Práctica',
         zh: '針',
         icon: 'needle',
-        text: 'Videos de técnica organizados por categoría, para ver cómo se hace antes de hacerlo.',
+        text: 'Técnicas organizadas por categoría, para aprender cómo se hace antes de hacerlo.',
       },
       {
         name: 'Repaso',
@@ -162,7 +161,7 @@ export const es: LandingContent = {
     steps: [
       { n: '01', name: 'Leer', text: 'Entendés la teoría en el Manual, a tu ritmo.' },
       { n: '02', name: 'Ubicar', text: 'Encontrás cada punto y su meridiano en el atlas 3D.' },
-      { n: '03', name: 'Ver', text: 'Mirás la técnica en video antes de practicarla.' },
+      { n: '03', name: 'Practicar', text: 'Aprendés la técnica antes de aplicarla.' },
       { n: '04', name: 'Repasar', text: 'Fijás lo aprendido con repasos que vuelven cuando hace falta.' },
     ],
   },

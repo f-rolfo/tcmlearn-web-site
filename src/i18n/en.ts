@@ -11,7 +11,7 @@ const viewLabel = { liso: 'Skin', rx: 'X-ray', org: 'Organs' } as const;
 const bodyLabel = { m: 'male', f: 'female' } as const;
 
 const heroText =
-  'A manual, a 3D point atlas, practice videos and smart review. Everything you need to study TCM, in your pocket.';
+  'A manual, a 3D point atlas and smart review. Everything you need to study TCM, in your pocket.';
 
 export const en: LandingContent = {
   lang: 'en',
@@ -33,7 +33,7 @@ export const en: LandingContent = {
     title: 'The most complete TCM content, all in one place.',
     text: heroText,
     checks: ['Made by TCM professionals', 'iOS, Android and web'],
-    primaryCta: 'Download the app',
+    primaryCta: 'Coming soon to the App Store and Google Play',
     secondaryCta: 'See the 3D atlas',
     hint: 'Tap the phone’s tabs to explore the app →',
     tabsLabel: 'App tabs',
@@ -62,7 +62,6 @@ export const en: LandingContent = {
     { key: 'inicio', label: 'Home', alt: 'TCM Learn app Home screen' },
     { key: 'manual', label: 'Manual', alt: 'TCM Learn app Manual screen' },
     { key: 'atlas', label: 'Atlas', alt: 'TCM Learn app Atlas screen' },
-    { key: 'practica', label: 'Practice', alt: 'TCM Learn app Practice screen' },
     { key: 'repaso', label: 'Review', alt: 'TCM Learn app Review screen' },
   ],
   atlas: {
@@ -118,7 +117,7 @@ export const en: LandingContent = {
         name: 'Practice',
         zh: '針',
         icon: 'needle',
-        text: 'Technique videos organized by category, so you see how it’s done before you do it.',
+        text: "Techniques organized by category, so you learn how it's done before you do it.",
       },
       {
         name: 'Review',
@@ -162,7 +161,7 @@ export const en: LandingContent = {
     steps: [
       { n: '01', name: 'Read', text: 'Understand the theory in the Manual, at your own pace.' },
       { n: '02', name: 'Locate', text: 'Find each point and its meridian in the 3D atlas.' },
-      { n: '03', name: 'Watch', text: 'See the technique on video before you practice it.' },
+      { n: '03', name: 'Practice', text: 'Learn the technique before you apply it.' },
       { n: '04', name: 'Review', text: 'Lock in what you learned with reviews that come back when you need them.' },
     ],
   },

@@ -1,10 +1,12 @@
 ---
 /**
- * Hero phone: five real app screens, switched by five transparent buttons over the
- * phone's tab bar. Contract: specs/001-landing-page/contracts/interactions.md.
+ * Hero phone: four real app screens, switched by transparent buttons over the tab bar drawn in
+ * the screenshots. The drawn bar has five slots; the fourth (Práctica) has no button because the
+ * app has no practice videos yet (specs/003-support-page FR-015), so each button gets its slot's
+ * grid column explicitly. Contract: specs/001-landing-page/contracts/interactions.md.
  * Without JavaScript it shows the Inicio screen.
  */
-import type { LandingContent } from '../i18n/types';
+import type { LandingContent, PhoneTabKey } from '../i18n/types';
 import { PHONE_SCREENS } from '../i18n/images';
 
 interface Props {
@@ -12,6 +14,9 @@ interface Props {
 }
 
 const { t } = Astro.props;
+
+/** Column of each tab in the drawn five-slot tab bar. */
+const SLOT: Record<PhoneTabKey, number> = { inicio: 1, manual: 2, atlas: 3, repaso: 5 };
 ---
 
 <div class="hero-phone" data-hero-phone data-tab="inicio">
@@ -36,6 +41,7 @@ const { t } = Astro.props;
           type="button"
           class="tab"
           data-tab-btn={tab.key}
+          style={`grid-column: ${SLOT[tab.key]}`}
           aria-label={tab.label}
           aria-current={tab.key === 'inicio' ? 'true' : undefined}
         />
@@ -66,7 +72,6 @@ const { t } = Astro.props;
   [data-tab='inicio'] [data-screen='inicio'],
   [data-tab='manual'] [data-screen='manual'],
   [data-tab='atlas'] [data-screen='atlas'],
-  [data-tab='practica'] [data-screen='practica'],
   [data-tab='repaso'] [data-screen='repaso'] {
     opacity: 1;
   }

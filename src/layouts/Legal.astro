@@ -15,13 +15,15 @@ interface Props {
   lang: Lang;
   title: string;
   path: string;
+  /** Meta description (the support pages use their introduction). */
+  description?: string;
 }
 
-const { lang, title, path } = Astro.props;
+const { lang, title, path, description } = Astro.props;
 const t = lang === 'es' ? es : en;
 ---
 
-<Base lang={lang} title={title.includes('TCM Learn') ? title : `${title} | TCM Learn`} path={path}>
+<Base lang={lang} title={title.includes('TCM Learn') ? title : `${title} | TCM Learn`} description={description} path={path}>
   <div class="page-fill">
     <Header t={t} onLanding={false} />
     <main class="legal-main">

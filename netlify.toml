@@ -6,10 +6,11 @@
   command = "npm run build"
   publish = "dist"
 
-# Launched: indexable, Umami on content pages (docs/launch.md). Production only.
+# Launched: indexable (docs/launch.md). Production only. Launched without analytics (owner
+# decision, 2026-12-09): an empty ID adds no Umami script; set the website ID here to turn it on.
 [context.production.environment]
   SITE_LAUNCHED = "true"
-  PUBLIC_UMAMI_WEBSITE_ID = "<umami-website-id>"
+  PUBLIC_UMAMI_WEBSITE_ID = ""
 
 # Deploy Previews and branch deploys are never launched, even after launch.
 [context.deploy-preview.environment]

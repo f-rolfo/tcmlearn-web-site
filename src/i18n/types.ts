@@ -73,8 +73,23 @@ export interface Partner {
   logoAlt: string;
 }
 
-/** Partner card in Quiénes somos: logo and name only (owner removed the intro texts, 2026-12-09). */
-export type PartnerCard = Partner;
+/**
+ * Partner card in Quiénes somos: logo, name and the institution's own presentation
+ * (docs/handoff/partners/quienes-somos.md, owner 2026-12-09).
+ */
+export interface PartnerCard extends Partner {
+  subtitle: string;
+  paragraphs: readonly string[];
+  motto: string;
+  site: { label: string; href: string };
+}
+
+/** Closing lines under the two partner cards. */
+export interface PartnersClosing {
+  lines: readonly [string, string];
+  text: string;
+  signature: string;
+}
 
 /** Not-found page copy (new, not in the design; pending owner review). */
 export interface NotFoundContent {
@@ -131,6 +146,7 @@ export interface LandingContent {
     allianceTitle: string;
     allianceText: string;
     partners: readonly [PartnerCard, PartnerCard];
+    closing: PartnersClosing;
   };
   contacto: { title: string; text: string; email: string };
   footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };

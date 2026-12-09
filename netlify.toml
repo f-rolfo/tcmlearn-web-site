@@ -6,9 +6,10 @@
   command = "npm run build"
   publish = "dist"
 
-# Preview-only until launch: noindex, no analytics. Only the launch pull request changes this.
+# Launched: indexable (docs/launch.md). Production only. Launched without analytics (owner
+# decision, 2026-12-09): an empty ID adds no Umami script; set the website ID here to turn it on.
 [context.production.environment]
-  SITE_LAUNCHED = "false"
+  SITE_LAUNCHED = "true"
   PUBLIC_UMAMI_WEBSITE_ID = ""
 
 # Deploy Previews and branch deploys are never launched, even after launch.
@@ -33,3 +34,16 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# www.tcmlearn.com is the only public address.
+[[redirects]]
+  from = "https://tcmlearn.com/*"
+  to = "https://www.tcmlearn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://tcmlearn.netlify.app/*"
+  to = "https://www.tcmlearn.com/:splat"
+  status = 301
+  force = true

@@ -48,6 +48,10 @@ records and does not conflict with these.
 
 ## 3. Analytics (Umami Cloud)
 
+The site launched without analytics (owner decision, 2026-12-09). To turn Umami on later, do steps
+1–2, put the ID in `PUBLIC_UMAMI_WEBSITE_ID` under `[context.production.environment]` in
+`netlify.toml` (a small pull request), and run the Umami checks in section 5.
+
 1. In Umami Cloud, add a website with domain `www.tcmlearn.com` and copy its **website ID**.
 2. Check the current free-plan limits (monthly events, data retention) at umami.is/pricing.
 3. The ID goes into the `launch` pull request (section 4). The site sends Umami only:

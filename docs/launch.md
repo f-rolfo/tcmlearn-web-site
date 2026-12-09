@@ -52,10 +52,10 @@ records and does not conflict with these.
 2. Check the current free-plan limits (monthly events, data retention) at umami.is/pricing.
 3. The ID goes into the `launch` pull request (section 4). The site sends Umami only:
    - page views on the landing and legal pages (never on `/` or the 404 page);
-   - `contact_email_click` (support email, `location` = `contact` or `footer`);
-   - `app_store_click` and `google_play_click` (`location` = `contact`).
-   Every event also carries `lang` (`es` or `en`). The store buttons are still placeholders, so
-   their clicks are counted from launch and show download interest before the real links exist.
+   - `contact_email_click` (support email, `location` = `contact` or `footer`).
+   Every event also carries `lang` (`es` or `en`). The App Store and Google Play buttons were
+   removed until their links exist; when they come back, tag them `app_store_click` and
+   `google_play_click` (`location` = `contact`).
 
 Umami is cookie-free, so no consent banner is needed. It counts only on `www.tcmlearn.com`, never
 on previews or `tcmlearn.netlify.app`.

@@ -71,9 +71,8 @@ export interface Partner {
   logoAlt: string;
 }
 
-export interface PartnerCard extends Partner {
-  placeholder: string;
-}
+/** Partner card in Quiénes somos: logo and name only (owner removed the intro texts, 2026-12-09). */
+export type PartnerCard = Partner;
 
 /** Not-found page copy (new, not in the design; pending owner review). */
 export interface NotFoundContent {
@@ -131,7 +130,7 @@ export interface LandingContent {
     allianceText: string;
     partners: readonly [PartnerCard, PartnerCard];
   };
-  contacto: { title: string; text: string; appStore: string; googlePlay: string; email: string };
+  contacto: { title: string; text: string; email: string };
   footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };
   notFound: NotFoundContent;
 }

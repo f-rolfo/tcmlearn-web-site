@@ -194,21 +194,17 @@ export const en: LandingContent = {
         name: 'American Institute of Traditional Chinese Medicine',
         logo: 'iamtc',
         logoAlt: 'Logo of the American Institute of Traditional Chinese Medicine (IAMTC)',
-        placeholder: '[IAMTC introduction — text to come]',
       },
       {
         name: 'Traditional Chinese Cultural Foundation',
         logo: 'fundacion',
         logoAlt: 'Logo of the Traditional Chinese Cultural Foundation',
-        placeholder: '[Foundation introduction — text to come]',
       },
     ],
   },
   contacto: {
     title: 'Start studying today.',
     text: 'Coming soon to the App Store and Google Play. Are you a teacher or do you represent an institution? Write to us.',
-    appStore: 'App Store — [LINK]',
-    googlePlay: 'Google Play — [LINK]',
     email: 'support@tcmlearn.com',
   },
   footer: {

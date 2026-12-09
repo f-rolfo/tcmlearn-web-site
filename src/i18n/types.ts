@@ -4,8 +4,10 @@
  * See specs/001-landing-page/data-model.md.
  */
 
+import type { LegalKey } from './routes';
+
 export type Lang = 'es' | 'en';
-export type PhoneTabKey = 'inicio' | 'manual' | 'atlas' | 'practica' | 'repaso';
+export type PhoneTabKey = 'inicio' | 'manual' | 'atlas' | 'repaso';
 export type AtlasView = 'liso' | 'rx' | 'org';
 export type AtlasBody = 'f' | 'm';
 export type IconName = 'yin' | 'script' | 'target' | 'needle' | 'brain';
@@ -98,7 +100,7 @@ export interface LandingContent {
     tabsLabel: string;
   };
   bgWords: Tuple<BgWord, 18>;
-  phoneTabs: readonly [PhoneTab, PhoneTab, PhoneTab, PhoneTab, PhoneTab];
+  phoneTabs: readonly [PhoneTab, PhoneTab, PhoneTab, PhoneTab];
   atlas: {
     eyebrow: string;
     title: string;
@@ -133,4 +135,30 @@ export interface LandingContent {
   contacto: { title: string; text: string; email: string };
   footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };
   notFound: NotFoundContent;
+}
+
+/** A paragraph or a bullet list; strings may use **bold** and [label](url) (src/lib/inline.ts). */
+export type Block = { p: string } | { ul: readonly string[] };
+
+export interface Faq {
+  q: string;
+  a: readonly Block[];
+}
+
+/** Support page copy (/soporte, /en/support), verbatim from docs/handoff/support/support-page-spec.md §4. */
+export interface SupportContent {
+  lang: Lang;
+  meta: { title: string; description: string };
+  title: string;
+  intro: string;
+  contact: {
+    heading: string;
+    emailLabel: string;
+    email: string;
+    text: string;
+    items: readonly [string, string, string];
+  };
+  faq: { heading: string; items: readonly [Faq, Faq, Faq, Faq, Faq, Faq] };
+  company: string;
+  legal: readonly [{ label: string; key: LegalKey }, { label: string; key: LegalKey }];
 }

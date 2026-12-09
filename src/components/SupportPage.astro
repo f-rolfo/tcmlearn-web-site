@@ -1,0 +1,77 @@
+---
+/**
+ * Support page (/soporte, /en/support): contact, six FAQ with answers always visible, company
+ * line and legal links, inside the legal document layout (header, prose column, sticky footer).
+ * Contract: specs/003-support-page/contracts/support-page.md
+ */
+import Legal from '../layouts/Legal.astro';
+import { inline } from '../lib/inline';
+import { legalPath, supportPath } from '../i18n/routes';
+import type { SupportContent } from '../i18n/types';
+
+interface Props {
+  s: SupportContent;
+}
+
+const { s } = Astro.props;
+---
+
+<Legal lang={s.lang} title={s.meta.title} description={s.meta.description} path={supportPath(s.lang)}>
+  <h1>{s.title}</h1>
+  <p>{s.intro}</p>
+
+  <section class="support-contact" aria-labelledby="support-contact">
+    <h2 id="support-contact">{s.contact.heading}</h2>
+    <p>
+      <strong>{s.contact.emailLabel}</strong>{' '}
+      <a
+        href={`mailto:${s.contact.email}`}
+        data-umami-event="contact_email_click"
+        data-umami-event-location="support"
+        data-umami-event-lang={s.lang}>{s.contact.email}</a
+      >
+    </p>
+    <p>{s.contact.text}</p>
+    <ul>
+      {s.contact.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <h2>{s.faq.heading}</h2>
+  {
+    s.faq.items.map((item) => (
+      <>
+        <h3>{item.q}</h3>
+        {item.a.map((block) =>
+          'p' in block ? (
+            <p set:html={inline(block.p)} />
+          ) : (
+            <ul>
+              {block.ul.map((li) => (
+                <li set:html={inline(li)} />
+              ))}
+            </ul>
+          ),
+        )}
+      </>
+    ))
+  }
+
+  <hr />
+  <p set:html={inline(s.company)} />
+  <p>
+    <a href={legalPath(s.lang, s.legal[0].key)}>{s.legal[0].label}</a> · <a
+      href={legalPath(s.lang, s.legal[1].key)}>{s.legal[1].label}</a
+    >
+  </p>
+</Legal>
+
+<style>
+  .support-contact {
+    margin: 24px 0 8px;
+    padding: 4px 24px 8px;
+    border: 1px solid #f3dada;
+    border-radius: 16px;
+    background: #fffbf8;
+  }
+</style>

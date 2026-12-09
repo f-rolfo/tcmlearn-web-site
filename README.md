@@ -8,6 +8,7 @@ pages (Privacy, Terms, Credits) in both languages.
   default) and forwards to `/es/` or `/en/`.
 - Legal pages: `/privacidad`, `/terminos`, `/creditos` and `/en/privacy`, `/en/terms`,
   `/en/credits`.
+- Support pages (help and contact, the App Store Support URL): `/soporte` and `/en/support`.
 - Also built: `/robots.txt`, `/sitemap.xml` (content pages with language alternates) and a
   bilingual `404.html`.
 
@@ -50,6 +51,7 @@ Node 22.23.5, pinned in `.nvmrc` (Astro 7 needs 22.23.4 or later). With nvm: `nv
 | Path | Contents |
 | --- | --- |
 | `src/i18n/es.ts`, `src/i18n/en.ts` | All landing page copy. Spanish is verbatim from the approved design; English is a translation |
+| `src/i18n/support.ts` | Support page copy, verbatim from the owner's document (`docs/handoff/support/`) |
 | `src/components/` | Header, footer, the two interactive phones and one component per section |
 | `src/scripts/` | Small browser scripts: hero phone tabs, atlas views and tour, language switch |
 | `src/styles/global.css` | Global styles ported from the design |

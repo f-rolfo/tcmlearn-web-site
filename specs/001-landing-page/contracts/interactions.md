@@ -11,6 +11,9 @@ unchanged.
 - 5 `<button type="button" data-tab-btn="<key>" aria-label="<label>">` over the tab bar
   (container `left:22px; right:22px; top:574px; height:62px`, 5 equal columns), transparent,
   with a visible focus ring. The active one has `aria-current="true"`.
+- Changed by feature 003 (specs/003-support-page FR-015): 4 screens and 4 buttons (Inicio,
+  Manual, Atlas, Repaso) in columns 1, 2, 3 and 5 of the drawn bar; column 4 (Práctica) has no
+  button until the app has practice videos.
 - Initial HTML: `data-tab="inicio"`. Click → set `data-tab`. No other action.
 
 ## Atlas phone (`[data-atlas-phone]`)

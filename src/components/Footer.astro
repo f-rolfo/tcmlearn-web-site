@@ -3,9 +3,10 @@
  * Thin site footer from the design, with legal links and the ES · EN language switch.
  * Shown on every page (owner decision, 2026-12-07); on pages without a counterpart (the
  * chooser and the 404 page) the switch goes to the other language's landing page.
+ * "Soporte"/"Support" opens the support page of the language (specs/003-support-page).
  */
 import type { Lang, LandingContent } from '../i18n/types';
-import { counterpart, landingPath, legalPath, otherLang } from '../i18n/routes';
+import { counterpart, landingPath, legalPath, otherLang, supportPath } from '../i18n/routes';
 
 interface Props {
   t: LandingContent;
@@ -24,12 +25,7 @@ const target = otherLang(lang);
     <div class="footer-links">
       <a href={legalPath(lang, 'privacidad')}>{t.footer.privacy}</a>
       <a href={legalPath(lang, 'terminos')}>{t.footer.terms}</a>
-      <a
-        href="mailto:support@tcmlearn.com"
-        data-umami-event="contact_email_click"
-        data-umami-event-location="footer"
-        data-umami-event-lang={lang}>{t.footer.support}</a
-      >
+      <a href={supportPath(lang)}>{t.footer.support}</a>
       <a
         href={path !== undefined ? counterpart(path) : landingPath(target)}
         hreflang={target}

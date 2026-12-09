@@ -2,7 +2,8 @@
 import inicio from '../assets/phone-inicio.webp';
 import manual from '../assets/phone-manual.webp';
 import atlas from '../assets/phone-atlas.webp';
-import practica from '../assets/phone-practica.webp';
+// src/assets/phone-practica.webp (the app's Práctica video screen) is kept, unused, for when the
+// practice videos ship (specs/003-support-page FR-015).
 import repaso from '../assets/phone-repaso.webp';
 import lisoM from '../assets/phone-atlas-liso-m.webp';
 import lisoF from '../assets/phone-atlas-liso-f.webp';
@@ -16,7 +17,7 @@ import logoFundacion from '../assets/logo-fundacion.webp';
 import logoMaindscode from '../assets/maindscode-logo-horizontal.svg';
 import type { AtlasBody, AtlasView, PhoneTabKey } from './types';
 
-export const PHONE_SCREENS: Record<PhoneTabKey, ImageMetadata> = { inicio, manual, atlas, practica, repaso };
+export const PHONE_SCREENS: Record<PhoneTabKey, ImageMetadata> = { inicio, manual, atlas, repaso };
 
 export const ATLAS_SCREENS: Record<`${AtlasView}-${AtlasBody}`, ImageMetadata> = {
   'liso-m': lisoM,

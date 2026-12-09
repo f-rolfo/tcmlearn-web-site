@@ -71,9 +71,8 @@ export interface Partner {
   logoAlt: string;
 }
 
-export interface PartnerCard extends Partner {
-  placeholder: string;
-}
+/** Partner card in Quiénes somos: logo and name only (owner removed the intro texts, 2026-12-09). */
+export type PartnerCard = Partner;
 
 /** Not-found page copy (new, not in the design; pending owner review). */
 export interface NotFoundContent {

@@ -194,13 +194,11 @@ export const en: LandingContent = {
         name: 'American Institute of Traditional Chinese Medicine',
         logo: 'iamtc',
         logoAlt: 'Logo of the American Institute of Traditional Chinese Medicine (IAMTC)',
-        placeholder: '[IAMTC introduction — text to come]',
       },
       {
         name: 'Traditional Chinese Cultural Foundation',
         logo: 'fundacion',
         logoAlt: 'Logo of the Traditional Chinese Cultural Foundation',
-        placeholder: '[Foundation introduction — text to come]',
       },
     ],
   },

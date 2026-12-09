@@ -47,3 +47,16 @@
   to = "https://www.tcmlearn.com/:splat"
   status = 301
   force = true
+
+# Account deletion lives in the web app (the stores link here: Google Play's data-deletion URL).
+[[redirects]]
+  from = "/eliminar-cuenta"
+  to = "https://app.tcmlearn.com/eliminar-cuenta"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/delete-account"
+  to = "https://app.tcmlearn.com/eliminar-cuenta"
+  status = 301
+  force = true

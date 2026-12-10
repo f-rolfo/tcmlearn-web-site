@@ -21,7 +21,7 @@ export const es: LandingContent = {
   },
   nav: [
     { label: 'Atlas 3D', href: '#atlas' },
-    { label: 'La app', href: '#app' },
+    { label: 'Plataforma', href: '#app' },
     { label: 'Contenido', href: '#contenido' },
     { label: 'Método', href: '#metodo' },
     { label: 'Instituciones', href: '#instituciones' },

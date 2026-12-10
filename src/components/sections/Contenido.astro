@@ -1,5 +1,5 @@
 ---
-/** 02 — Contenido (#contenido): four disciplines on the burgundy background. */
+/** Contenido (#contenido): four disciplines on the burgundy background. */
 import type { LandingContent } from '../../i18n/types';
 
 interface Props {
@@ -12,7 +12,6 @@ const { t } = Astro.props;
 <section id="contenido" class="sec contenido-sec on-dark">
   <div class="wrap g2 grid">
     <div class="rv intro">
-      <p class="eb">{t.contenido.eyebrow}</p>
       <h2 class="h">{t.contenido.title}</h2>
       <p class="sub">{t.contenido.subtitle}</p>
     </div>
@@ -46,10 +45,6 @@ const { t } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 16px;
-  }
-  .eb {
-    color: #ffffff;
-    opacity: 0.85;
   }
   h2 {
     font-size: 48px;

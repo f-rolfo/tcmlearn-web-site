@@ -19,12 +19,12 @@ the visitor's language choice and the two phones' UI state.
 | `phoneTabs` | `PhoneTab[]` (5) | `key`: inicio, manual, atlas, practica, repaso; `label` is the button's accessible name; `alt` for the screenshot |
 | `atlas` | `{ eyebrow, title, text, viewLabel, bodyLabel, views[3], bodies[2], screenAlt(view, body) }` | Views: liso, rx, org; bodies: f, m |
 | `aval` | `{ label, partners: Partner[2] }` | "AVALADO POR" |
-| `app` | `{ eyebrow, title, subtitle, features: Feature[4] }` | Manual, Atlas 3D, Práctica, Repaso |
-| `contenido` | `{ eyebrow, title, subtitle, areas: Area[4] }` | Acupuntura 針灸, Auriculoterapia 耳針, Moxibustión 艾灸, Fitoterapia 中藥 |
-| `paraQuien` | `{ eyebrow, title, audiences: Audience[4] }` | |
-| `metodo` | `{ eyebrow, title, steps: Step[4] }` | n = 01–04 |
-| `instituciones` | `{ eyebrow, title, text, cta, benefits: string[4] }` | |
-| `nosotros` | `{ eyebrow, title, logoAlt, tagline, paragraphs[2], allianceTitle, allianceText, partners: PartnerCard[2] }` | Tagline "Software · Inteligencia artificial · Cloud" |
+| `app` | `{ title, subtitle, features: Feature[4] }` | Manual, Atlas 3D, Práctica, Repaso |
+| `contenido` | `{ title, subtitle, areas: Area[4] }` | Acupuntura 針灸, Auriculoterapia 耳針, Moxibustión 艾灸, Fitoterapia 中藥 |
+| `paraQuien` | `{ title, audiences: Audience[4] }` | |
+| `metodo` | `{ title, steps: Step[4] }` | n = 01–04 |
+| `instituciones` | `{ title, text, cta, benefits: string[4] }` | |
+| `nosotros` | `{ title, readMore, readLess, logoAlt, site, tagline, paragraphs[2], allianceTitle, allianceText, partners: PartnerCard[2], closing }` | Three equal cards: both institutions and MaindsCode (owner, 2026-12-10). Tagline "Software · Inteligencia artificial · Cloud" |
 | `contacto` | `{ title, appStore, googlePlay, email }` | Store hrefs `#descargar` until real URLs exist |
 | `footer` | `{ copyright, privacy, terms, support, langSwitch }` | Legal hrefs depend on language (see [contracts/routes.md](contracts/routes.md)) |
 

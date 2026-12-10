@@ -71,3 +71,12 @@ unchanged.
 - Menu links scroll smoothly to their section.
 - Reduced motion, no JavaScript, or a reveal script that never runs (3 s safety): everything is
   shown at once, no smooth scrolling. Legal, support, chooser and 404 pages have no reveal.
+
+## Current section in the header (added 2026-12-10, owner request)
+
+- The header menu link of the section the visitor is in turns red with a red underline and has
+  `aria-current="true"`. A section becomes current when its top passes 40% of the screen height
+  (300 px at most, so short sections are not skipped on tall screens).
+- Aval and Para quién have no menu link, so the previous link stays lit. The hero and the contact
+  block light none. The menu is hidden at 900 px and below, so nothing shows there.
+- Landing page only. Code: `src/scripts/nav-current.ts`, styles in `src/components/Header.astro`.

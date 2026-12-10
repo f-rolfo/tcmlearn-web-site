@@ -1,5 +1,5 @@
 ---
-/** 04 — Método (#metodo): four numbered steps on the dark background. */
+/** Método (#metodo): four numbered steps on the dark background. */
 import type { LandingContent } from '../../i18n/types';
 
 interface Props {
@@ -12,7 +12,6 @@ const { t } = Astro.props;
 <section id="metodo" class="sec metodo-sec on-dark">
   <div class="wrap stack">
     <div class="rv intro">
-      <p class="eb">{t.metodo.eyebrow}</p>
       <h2 class="h">{t.metodo.titleLines[0]}<br />{t.metodo.titleLines[1]}</h2>
     </div>
     <div class="g4">
@@ -45,9 +44,6 @@ const { t } = Astro.props;
     flex-direction: column;
     gap: 16px;
     max-width: 720px;
-  }
-  .eb {
-    color: #ffffff;
   }
   h2 {
     font-size: 48px;

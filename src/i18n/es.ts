@@ -97,7 +97,6 @@ export const es: LandingContent = {
     ],
   },
   app: {
-    eyebrow: '01 — La app',
     title: 'Una formación completa.',
     subtitle: 'La más innovadora manera de aprender.',
     features: [
@@ -128,7 +127,6 @@ export const es: LandingContent = {
     ],
   },
   contenido: {
-    eyebrow: '02 — Contenido',
     title: 'De la teoría a la práctica.',
     subtitle: 'Cada disciplina con el mismo nivel de detalle, avalado por profesionales.',
     areas: [
@@ -143,7 +141,6 @@ export const es: LandingContent = {
     ],
   },
   paraQuien: {
-    eyebrow: '03 — Para quién',
     title: 'Una app para toda la comunidad de MTC.',
     audiences: [
       {
@@ -156,7 +153,6 @@ export const es: LandingContent = {
     ],
   },
   metodo: {
-    eyebrow: '04 — Método',
     titleLines: ['Cómo se estudia', 'con TCM Learn.'],
     steps: [
       { n: '01', name: 'Leer', text: 'Entendés la teoría en el Manual, a tu ritmo.' },
@@ -166,7 +162,6 @@ export const es: LandingContent = {
     ],
   },
   instituciones: {
-    eyebrow: '05 — Instituciones',
     titleLines: ['Tu escuela,', 'tu espacio propio.'],
     text: 'Cada institución tiene su espacio dentro de TCM Learn: sus alumnos, sus profesores y sus cursos, con el contenido de la app como base común.',
     cta: 'Pedir una demo',
@@ -178,8 +173,11 @@ export const es: LandingContent = {
     ],
   },
   nosotros: {
-    eyebrow: '06 — Quiénes somos',
+    title: 'Quiénes somos',
+    readMore: 'Leer más',
+    readLess: 'Leer menos',
     logoAlt: 'MaindsCode LLC',
+    site: { label: 'www.maindscode.com', href: 'https://www.maindscode.com' },
     tagline: 'Software · Inteligencia artificial · Cloud',
     paragraphs: [
       'Somos una empresa de desarrollo de software que diseña y construye productos digitales con la última tecnología: apps móviles y web, infraestructura en la nube e inteligencia artificial aplicada.',
@@ -187,7 +185,7 @@ export const es: LandingContent = {
     ],
     allianceTitle: 'Una alianza para la Medicina China',
     allianceText:
-      'Para crear TCM Learn nos asociamos con el Instituto Americano de Medicina Tradicional China y la Fundación Cultural Tradicional China. Ellos aportan el conocimiento y la revisión profesional de cada contenido; nosotros, la tecnología para llevarlo a una app moderna, al alcance de toda la comunidad.',
+      '**Una tradición milenaria, una nueva forma de aprenderla.** MaindsCode, el Instituto Americano de Medicina Tradicional China y la Fundación Cultural Tradicional China sumaron su experiencia para crear una nueva forma de estudiar MTC: una plataforma innovadora, con contenido muy completo y aprobado por profesionales.',
     partners: [
       {
         name: 'Instituto Americano de Medicina Tradicional China',

@@ -127,23 +127,26 @@ export interface LandingContent {
     screenAlt: (view: AtlasView, body: AtlasBody) => string;
   };
   aval: { label: string; partners: readonly [Partner, Partner] };
-  app: { eyebrow: string; title: string; subtitle: string; features: Four<Feature> };
-  contenido: { eyebrow: string; title: string; subtitle: string; areas: Four<Area> };
-  paraQuien: { eyebrow: string; title: string; audiences: Four<Audience> };
-  metodo: { eyebrow: string; titleLines: readonly [string, string]; steps: Four<Step> };
+  app: { title: string; subtitle: string; features: Four<Feature> };
+  contenido: { title: string; subtitle: string; areas: Four<Area> };
+  paraQuien: { title: string; audiences: Four<Audience> };
+  metodo: { titleLines: readonly [string, string]; steps: Four<Step> };
   instituciones: {
-    eyebrow: string;
     titleLines: readonly [string, string];
     text: string;
     cta: string;
     benefits: Four<string>;
   };
   nosotros: {
-    eyebrow: string;
+    title: string;
+    readMore: string;
+    readLess: string;
     logoAlt: string;
+    site: { label: string; href: string };
     tagline: string;
     paragraphs: readonly [string, string];
     allianceTitle: string;
+    /** May use **bold** (src/lib/inline.ts). */
     allianceText: string;
     partners: readonly [PartnerCard, PartnerCard];
     closing: PartnersClosing;

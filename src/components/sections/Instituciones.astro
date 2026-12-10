@@ -1,5 +1,5 @@
 ---
-/** 05 — Instituciones (#instituciones): pitch, demo button and four benefit rows. */
+/** Instituciones (#instituciones): pitch, demo button and four benefit rows. */
 import type { LandingContent } from '../../i18n/types';
 
 interface Props {
@@ -12,7 +12,6 @@ const { t } = Astro.props;
 <section id="instituciones" class="sec inst-sec on-dark">
   <div class="wrap g2 grid">
     <div class="rv intro">
-      <p class="eb">{t.instituciones.eyebrow}</p>
       <h2 class="h">{t.instituciones.titleLines[0]}<br />{t.instituciones.titleLines[1]}</h2>
       <p class="text">{t.instituciones.text}</p>
       <div><a class="btn cta" href="#contacto">{t.instituciones.cta}</a></div>
@@ -47,9 +46,6 @@ const { t } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 20px;
-  }
-  .eb {
-    color: #ffffff;
   }
   h2 {
     font-size: 48px;

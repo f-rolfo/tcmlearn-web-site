@@ -59,9 +59,10 @@ The site launched without analytics (owner decision, 2026-12-09). To turn Umami 
    - `contact_email_click` (support email, `location` = `contact` on the landing page or
      `support` on `/soporte` and `/en/support`). The footer's "Soporte" link opens the support
      page, so it shows up as a page view, not as an event.
-   Every event also carries `lang` (`es` or `en`). The App Store and Google Play buttons were
-   removed until their links exist; when they come back, tag them `app_store_click` and
-   `google_play_click` (`location` = `contact`).
+   - `google_play_click` and `app_store_click` (official store badges, `location` = `hero` or
+     `contact`). The App Store badge shows "Próximamente" and sends nothing until
+     `APP_STORE_URL` in `src/config.ts` is set.
+   Every event also carries `lang` (`es` or `en`).
 
 Umami is cookie-free, so no consent banner is needed. It counts only on `www.tcmlearn.com`, never
 on previews or `tcmlearn.netlify.app`.

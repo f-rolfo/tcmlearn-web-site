@@ -9,3 +9,7 @@ export const UMAMI_SCRIPT = 'https://cloud.umami.is/script.js';
 
 /** Only the public address counts visits; previews and tcmlearn.netlify.app never do. */
 export const UMAMI_DOMAINS = 'www.tcmlearn.com';
+
+/** Store listings. The App Store badge shows "coming soon" while APP_STORE_URL is empty. */
+export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tcmlearn.app';
+export const APP_STORE_URL = '';

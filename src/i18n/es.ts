@@ -33,9 +33,7 @@ export const es: LandingContent = {
     title: 'El contenido más completo de MTC en un solo lugar.',
     text: heroText,
     checks: ['Hecho por profesionales de MTC', 'iOS, Android y web'],
-    primaryCta: 'Próximamente en App Store y Google Play',
-    secondaryCta: 'Ver el atlas 3D',
-    hint: 'Tocá las pestañas del celular para recorrer la app →',
+    hint: 'Tocá las pestañas del celular para recorrer la app',
     tabsLabel: 'Pestañas de la app',
   },
   bgWords: [
@@ -221,9 +219,16 @@ export const es: LandingContent = {
       signature: 'TCM Learn',
     },
   },
+  stores: {
+    label: 'Descargar la app',
+    googlePlay: 'Disponible en Google Play',
+    appStore: 'Descargar en App Store',
+    appStoreSoon: 'App Store: próximamente',
+    soon: 'Próximamente',
+  },
   contacto: {
     title: 'Empezá a estudiar hoy.',
-    text: 'Disponible próximamente en App Store y Google Play. ¿Sos docente o representás a una institución? Escribinos.',
+    text: 'Ya está en Google Play y muy pronto en App Store. ¿Sos docente o representás a una institución? Escribinos.',
     email: 'support@tcmlearn.com',
   },
   footer: {

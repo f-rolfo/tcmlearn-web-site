@@ -2,6 +2,7 @@
 /** Hero (#inicio), ported from the design's HERO block. */
 import type { LandingContent } from '../../i18n/types';
 import HeroPhone from '../HeroPhone.astro';
+import StoreBadges from '../StoreBadges.astro';
 
 interface Props {
   t: LandingContent;
@@ -30,31 +31,27 @@ const check = 'M5 12l5 5l10 -10';
       <p class="eb">{t.hero.eyebrow}</p>
       <h1 class="h big">{t.hero.title}</h1>
       <p class="hero-text">{t.hero.text}</p>
-      <div class="checks">
-        {
-          t.hero.checks.map((item) => (
-            <span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d={check} />
-              </svg>
-              {item}
-            </span>
-          ))
-        }
+      <div class="get">
+        <div class="checks">
+          {
+            t.hero.checks.map((item) => (
+              <span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={check} />
+                </svg>
+                {item}
+              </span>
+            ))
+          }
+        </div>
+        <div class="ctas">
+          <StoreBadges t={t} location="hero" />
+        </div>
       </div>
-      <div class="ctas">
-        <a class="btn btn-light" href="#descargar">
-          {t.hero.primaryCta}
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 18l6 -6M13 6l6 6" />
-          </svg>
-        </a>
-        <a class="btn btn-outline" href="#atlas">{t.hero.secondaryCta}</a>
-      </div>
-      <span class="hint">{t.hero.hint}</span>
     </div>
     <div class="rv phone-col">
       <HeroPhone t={t} />
+      <span class="hint">{t.hero.hint}</span>
     </div>
   </div>
 </section>
@@ -112,6 +109,15 @@ const check = 'M5 12l5 5l10 -10';
     color: #ffffff;
     max-width: 540px;
   }
+  /* The store badges sit centred under the two checks. */
+  .get {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: fit-content;
+    max-width: 100%;
+  }
   .checks {
     display: flex;
     gap: 24px;
@@ -129,15 +135,8 @@ const check = 'M5 12l5 5l10 -10';
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-  }
-  .btn-light {
-    background: #ffffff;
-    color: #86141e;
-  }
-  .btn-outline {
-    border: 1.5px solid #ffffff;
-    color: #ffffff;
-    background: transparent;
+    align-items: center;
+    justify-content: center;
   }
   .hint {
     font-size: 14px;
@@ -147,6 +146,11 @@ const check = 'M5 12l5 5l10 -10';
   .phone-col {
     flex: 0 0 340px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .phone-col .hint {
+    text-align: center;
   }
 </style>

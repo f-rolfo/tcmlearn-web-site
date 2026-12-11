@@ -33,9 +33,7 @@ export const en: LandingContent = {
     title: 'The most complete TCM content, all in one place.',
     text: heroText,
     checks: ['Made by TCM professionals', 'iOS, Android and web'],
-    primaryCta: 'Coming soon to the App Store and Google Play',
-    secondaryCta: 'See the 3D atlas',
-    hint: 'Tap the phone’s tabs to explore the app →',
+    hint: 'Tap the phone’s tabs to explore the app',
     tabsLabel: 'App tabs',
   },
   bgWords: [
@@ -221,9 +219,16 @@ export const en: LandingContent = {
       signature: 'TCM Learn',
     },
   },
+  stores: {
+    label: 'Download the app',
+    googlePlay: 'Get it on Google Play',
+    appStore: 'Download on the App Store',
+    appStoreSoon: 'App Store: coming soon',
+    soon: 'Coming soon',
+  },
   contacto: {
     title: 'Start studying today.',
-    text: 'Coming soon to the App Store and Google Play. Are you a teacher or do you represent an institution? Write to us.',
+    text: 'Now on Google Play, and coming soon to the App Store. Are you a teacher or do you represent an institution? Write to us.',
     email: 'support@tcmlearn.com',
   },
   footer: {

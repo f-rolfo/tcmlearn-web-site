@@ -109,8 +109,6 @@ export interface LandingContent {
     title: string;
     text: string;
     checks: readonly [string, string];
-    primaryCta: string;
-    secondaryCta: string;
     hint: string;
     tabsLabel: string;
   };
@@ -151,6 +149,8 @@ export interface LandingContent {
     partners: readonly [PartnerCard, PartnerCard];
     closing: PartnersClosing;
   };
+  /** Store badges: group label, badge alt texts, and the tag on a store that is not live yet. */
+  stores: { label: string; googlePlay: string; appStore: string; appStoreSoon: string; soon: string };
   contacto: { title: string; text: string; email: string };
   footer: { copyright: string; privacy: string; terms: string; support: string; langSwitchLabel: string };
   notFound: NotFoundContent;

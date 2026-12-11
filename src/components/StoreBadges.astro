@@ -1,0 +1,101 @@
+---
+/**
+ * Official store badges. Google Play links to the live listing; the App Store badge stays a
+ * dimmed, non-link "coming soon" until the iOS app is published (set APP_STORE_URL then).
+ */
+import { Image } from 'astro:assets';
+import type { LandingContent } from '../i18n/types';
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../config';
+import googlePlayEs from '../assets/badges/google-play-es.png';
+import googlePlayEn from '../assets/badges/google-play-en.png';
+import appStoreEn from '../assets/badges/app-store-en.svg';
+
+interface Props {
+  t: LandingContent;
+  location: 'hero' | 'contact';
+}
+
+const { t, location } = Astro.props;
+const s = t.stores;
+const googlePlay = t.lang === 'es' ? googlePlayEs : googlePlayEn;
+/** The hero badges are above the fold. */
+const loading = location === 'hero' ? 'eager' : 'lazy';
+---
+
+<div class="stores" role="group" aria-label={s.label}>
+  <a
+    class="badge"
+    href={`${GOOGLE_PLAY_URL}&hl=${t.lang}`}
+    target="_blank"
+    rel="noopener"
+    data-umami-event="google_play_click"
+    data-umami-event-location={location}
+    data-umami-event-lang={t.lang}
+  >
+    <Image src={googlePlay} alt={s.googlePlay} height={48} densities={[1, 2]} loading={loading} />
+  </a>
+  {
+    APP_STORE_URL ? (
+      <a
+        class="badge"
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener"
+        data-umami-event="app_store_click"
+        data-umami-event-location={location}
+        data-umami-event-lang={t.lang}
+      >
+        <Image src={appStoreEn} alt={s.appStore} height={48} loading={loading} />
+      </a>
+    ) : (
+      <span class="badge soon" role="img" aria-label={s.appStoreSoon}>
+        <Image src={appStoreEn} alt="" height={48} loading={loading} />
+        <span class="soon-tag" aria-hidden="true">{s.soon}</span>
+      </span>
+    )
+  }
+</div>
+
+<style>
+  .stores {
+    display: flex;
+    gap: 18px 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+  .badge {
+    position: relative;
+    display: inline-flex;
+    border-radius: 10px;
+    transition: transform 0.2s;
+  }
+  .badge img {
+    display: block;
+    height: 48px;
+    width: auto;
+  }
+  a.badge:hover {
+    transform: translateY(-2px);
+  }
+  a.badge:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .soon img {
+    opacity: 0.45;
+  }
+  .soon-tag {
+    position: absolute;
+    top: -9px;
+    right: -6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #86141e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+</style>
